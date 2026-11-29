@@ -25,7 +25,6 @@ src/components/PhantomEvent.jsx
 src/components/profile/ProfileCard.jsx
 src/components/skills/SkillCard.jsx
 src/components/ui/AchievementToast.jsx
-src/components/ui/GlobalStyles.jsx
 src/components/ui/MobWithAura.jsx
 src/components/ui/ParentalVerificationModal.jsx
 src/components/ui/PixelHeart.jsx
