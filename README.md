@@ -61,6 +61,7 @@ npm ci            # installe exactement les versions du package-lock.json
 | Tests | `npm test` | tous les tests Vitest, une fois |
 | Tests + couverture | `npm run test:coverage` | tableau dans le terminal + `coverage/index.html` |
 | Tests en continu | `npx vitest` | relance les tests à chaque sauvegarde |
+| Mesurer le démarrage et la fluidité | `npm run perf:measure` (après `npm run preview`) | voir `docs/PERFORMANCE.md` |
 | Serveur de réception des rapports de bug | `npm run bug-report-server` | http://localhost:8787/bug-reports |
 
 ### Spécificités par système
@@ -132,7 +133,7 @@ La compétence Lecture dépend des autorisations micro du navigateur et du syst�
 ├── README.md                     # ce fichier
 └── CodeWashGame/CodeWashGame/
     ├── electron/main.cjs         # processus principal Electron (fenêtre, raccourcis)
-    ├── public/assets/            # images, GIF, sons, thèmes (~240 Mo)
+    ├── public/assets/            # images, WebP animés, sons, thèmes (~55 Mo)
     ├── src/
     │   ├── App.jsx               # composant racine (≈1 500 lignes : état + logique + UI)
     │   ├── components/           # drawers, modals, skills (mini-jeux), ui
@@ -227,6 +228,7 @@ ne sont pas encore formatés. **Quand tu modifies l'un d'eux** : `npm run format
 |---|---|
 | [`docs/DEBT.md`](docs/DEBT.md) | Registre de dette : carte du code, métriques, matrice des risques, plan d'attaque |
 | [`docs/adr/`](docs/adr/README.md) | Décisions d'architecture (ADR) |
+| [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | Démarrage et fluidité : mesures avant / après, règles pour les assets et les animations |
 | [`MICROPHONE_FEATURE.md`](CodeWashGame/CodeWashGame/docs/MICROPHONE_FEATURE.md) | Fonctionnement du micro (document d'origine) |
 
 ## Dépannage
@@ -249,7 +251,8 @@ avant toute suppression.
 
 ## Limites connues
 
-- Démarrage lent : environ 242 Mo d'assets, dont 191 Mo de musique WAV (DEBT-27).
+- Le `.exe` portable se décompresse à chaque lancement (≈ 2 s estimées pour 56 Mo d'assets) ;
+  les auras animées des monstres restent coûteuses sur un PC lent (DEBT-27, DEBT-33).
 - Textes en dur, en anglais (DEBT-25).
 - `App.jsx` (1 492 lignes) et `SkillCard.jsx` (complexité 107) sont les points chauds du
   refactoring (DEBT-13, DEBT-31).

@@ -6,7 +6,8 @@ Document **vivant** : il décrit ce qui ne va pas dans le code, l'impact, et ce 
 - Toute dette découverte **ou introduite** est ajoutée ici, même si on ne la traite pas.
 - En fin de projet, ce fichier devient la carte de la dette résiduelle transmise à l'équipe suivante.
 
-Les chemins de code sont relatifs à `CodeWashGame/CodeWashGame/`.
+Les chemins de code sont relatifs à `CodeWashGame/CodeWashGame/`. Les numéros de ligne renvoient au
+**code tel que reçu** (commit `afd0585`) : les fichiers reformatés depuis (cliquet DEBT-10) ont bougé.
 
 > **Registre unique.** Ce fichier réunit deux registres écrits en parallèle : celui de la branche
 > `docs/debt-register` (`DEBT-01` à `DEBT-12`) et celui du commit `29e1bc3`
@@ -139,7 +140,7 @@ Prises sur `main` avec les 59 tests de caractérisation déjà mergés.
 | Lignes de code (**avec** blancs et commentaires) | 6 938 | `find src electron -name '*.js*' \| xargs wc -l` |
 | Duplication | 2,37 % (144 lignes, 6 clones) ; plus gros clone : 78 lignes `MenuDrawer` / `MenuDrawer_old` | `npx jscpd src --min-lines 6` (jscpd 5) |
 | Build | réussi (1 692 modules), JS 362,79 Ko (102,62 Ko gzip) | `npm run build` |
-| Temps de démarrage | mesuré par la mission Performance (DEBT-27) | voir `docs/PERFORMANCE.md` |
+| Temps de démarrage | premier écran 396 ms, menu prêt 416 ms (CPU ÷ 4) | `npm run perf:measure`, voir `docs/PERFORMANCE.md` |
 
 > **Attention aux comparaisons.** Les deux tableaux n'utilisent pas tous les mêmes réglages :
 > `cloc` ne compte pas les lignes vides ni les commentaires, `wc -l` les compte ; `jscpd@4 --min-tokens 50`
@@ -182,6 +183,7 @@ Score = impact × probabilité. Seuils : **15-25 critique**, 8-14 élevé, 1-7 f
 | DEBT-19 | 4 | 3 | 12 | Élevé | Fuites ou actions après la fin d'un combat |
 | DEBT-25 | 3 | 4 | 12 | Élevé | Traduction impossible sans refactoring |
 | DEBT-26 | 3 | 4 | 12 | Élevé | Thèmes incohérents |
+| DEBT-33 | 3 | 4 | 12 | Élevé | Menu moins fluide sur un ordinateur lent |
 | DEBT-03 | 2 | 5 | 10 | Élevé | Faux avertissements à chaque premier lancement |
 | DEBT-18 | 3 | 3 | 9 | Élevé | Ajout de contenu sensible aux erreurs |
 | DEBT-20 | 3 | 3 | 9 | Élevé | Pannes audio invisibles |
@@ -273,12 +275,13 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | [DEBT-24](#debt-24) | Double dossier `CodeWashGame/CodeWashGame` | racine du dépôt | Faible | Élevé | M | P2 | Accepté (pour l'instant) |
 | [DEBT-25](#debt-25) | Textes en dur dans les composants | `src/components/*`, `App.jsx` | Moyen | Élevé | XL | P1 | Identifié |
 | [DEBT-26](#debt-26) | Branding et assets Minecraft en dur | `gameData.jsx`, `public/` | Moyen | Élevé | XL | P2 | Identifié |
-| [DEBT-27](#debt-27) | Assets très lourds, démarrage lent | `public/assets/` (242 Mo) | Élevé | Élevé | XL | P1 | Identifié |
+| [DEBT-27](#debt-27) | Assets très lourds, démarrage lent | `public/assets/` (242 Mo) | Élevé | Élevé | XL | P1 | En cours (`feature/performance`) |
 | [DEBT-28](#debt-28) | Version de Node non alignée | README, CI, `.nvmrc`, `package.json` | Faible | Moyen | M | P2 | Résolu (`1a4de0d`, PR #9) |
 | [DEBT-29](#debt-29) | Dépendances et données de compatibilité périmées | `package.json` | Faible | Moyen | M | P3 | Identifié |
 | [DEBT-30](#debt-30) | Dossier `coverage/` ni ignoré par Git ni par le lint | `.gitignore`, `eslint.config.js` | Faible | Élevé | S | P2 | Résolu (`bac3135`, `db8ba77`) |
 | [DEBT-31](#debt-31) | `SkillCard` de complexité 107 | `src/components/skills/SkillCard.jsx:65` | Élevé | Élevé | XL | P1 | Identifié |
 | [DEBT-32](#debt-32) | Bloc de 25 lignes dupliqué | `src/components/drawers/CosmeticsDrawer.jsx:152,259` | Faible | Moyen | M | P2 | Identifié |
+| [DEBT-33](#debt-33) | Auras des monstres animées en `box-shadow` | `src/components/ui/GlobalStyles.jsx` (`aura-*-cycle`) | Moyen | Élevé | L | P3 | Identifié |
 
 ---
 
@@ -440,7 +443,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Effort** : M au total, réparti au fil des PR.
 - **Priorité** : P3.
 - **Statut** : Accepté (cliquet en place).
-- **Mesure de suivi** : nombre de lignes dans la section cliquet de `.prettierignore`. Départ : 29 le 2026-11-27. Objectif : 0.
+- **Mesure de suivi** : nombre de lignes dans la section cliquet de `.prettierignore`. Départ : 29 le 2026-11-27. 20 le 2026-11-29 (mission Performance). Objectif : 0.
 
 ### DEBT-11
 
@@ -663,8 +666,12 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé.
 - **Effort** : XL (2 jours).
 - **Priorité** : P1 (mission *Performance*).
-- **Statut** : Identifié.
-- **Piste** : convertir les WAV dans un format compressé, écran de chargement avec pourcentage, chargement différé des mini-jeux, mesures avant / après.
+- **Statut** : En cours (`feature/performance`). Mesures complètes dans `docs/PERFORMANCE.md`, décisions dans l'ADR 0002 :
+  - musique WAV → MP3 (191 → 18 Mo), GIF → WebP sans perte (35 → 21 Mo) : `dist/` passe de 243 à 56 Mo, décompression du `.exe` estimée de 4,9 à 2,0 s ;
+  - écran de chargement avec pourcentage, visible en 34 ms au lieu de 396 ms d'écran vide ;
+  - fenêtre Electron montrée au premier affichage, police livrée avec le jeu ;
+  - animations du tiroir fermé en pause : −35 % de calcul de styles au repos.
+- **Reste** : 107 bruitages en WAV (9,9 Mo) ; `book.webp` (8 Mo) qu'un WebP avec perte réduirait après validation visuelle ; cible `portable` qui se décompresse à chaque lancement (passer à `nsis` est une décision du client) ; auras visibles (DEBT-33).
 
 ### DEBT-28
 
@@ -729,6 +736,19 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Statut** : Identifié.
 - **Piste** : extraire un petit composant commun, après un test de caractérisation de l'affichage.
 
+### DEBT-33
+
+**Auras des monstres animées en `box-shadow`**
+
+- **Emplacement** : `src/components/ui/GlobalStyles.jsx`, animations `aura-frost-cycle`, `aura-plasma-cycle`, `aura-lava-cycle`, `aura-nature-cycle`, `aura-gradient-cycle`, `aura-pulse-spiky`.
+- **Problème** : les auras visibles autour des monstres du menu font varier la couleur de `box-shadow` en boucle. Le navigateur recalcule les styles et redessine ces ombres à chaque image, sur le thread principal. C'est le principal coût restant du menu au repos (≈ 270 ms de calcul de styles sur 5 s avec un processeur ralenti ×4).
+- **Impact** : Moyen. Menu moins fluide sur les ordinateurs lents.
+- **Risque** : Élevé. Les auras sont affichées en permanence.
+- **Effort** : L.
+- **Priorité** : P3.
+- **Statut** : Identifié pendant la mission Performance (2026-11-29).
+- **Piste** : dessiner chaque aura une fois (dégradé ou image) et n'animer que son `opacity` ou sa rotation (`transform`), que le navigateur calcule sur la carte graphique. Mesurer avec `npm run perf:measure`.
+
 ---
 
 ## 5. Historique
@@ -742,6 +762,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | 2026-11-27 | DEBT-11 (sons dans des dossiers doublés) et DEBT-12 (code mort) trouvés par le test des assets. Ils n'étaient jusqu'ici décrits que dans les commentaires du test. |
 | 2026-11-29 | Second registre ajouté sur `main` (commit `29e1bc3`, `DET-001` à `DET-023`) : carte du code, métriques avec couverture, matrice des risques, plan par phases. |
 | 2026-11-29 | **Fusion des deux registres** dans ce fichier : numérotation `DEBT-xx` conservée, DEBT-13 à DEBT-32 ajoutés, statuts mis à jour selon les PR en attente. |
+| 2026-11-29 | Mission Performance (`feature/performance`) : DEBT-27 en cours, DEBT-33 ajoutée. Cliquet Prettier : 7 fichiers formatés en le modifiant (29 → 20, voir DEBT-10). |
 
 ---
 
