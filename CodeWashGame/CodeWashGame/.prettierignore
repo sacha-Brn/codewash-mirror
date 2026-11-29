@@ -16,7 +16,6 @@ index.html
 # Cette liste ne doit que RÉTRÉCIR : n'y ajoute jamais de nouveau fichier.
 # ------------------------------------------------------------------
 postcss.config.js
-src/components/drawers/CosmeticsDrawer.jsx
 src/components/drawers/MenuDrawer.jsx
 src/components/drawers/MenuDrawer_old.jsx
 src/components/drawers/SettingsDrawer.jsx
