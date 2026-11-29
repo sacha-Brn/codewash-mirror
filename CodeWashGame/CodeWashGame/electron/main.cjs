@@ -30,9 +30,11 @@ function createWindow() {
   if (app.isPackaged) {
     mainWindow.webContents.on('before-input-event', (event, input) => {
       // Block F12 and common devtools shortcuts
-      if (input.key === 'F12' || 
-          (input.control && input.shift && input.key === 'I') ||
-          (input.control && input.shift && input.key === 'C')) {
+      if (
+        input.key === 'F12' ||
+        (input.control && input.shift && input.key === 'I') ||
+        (input.control && input.shift && input.key === 'C')
+      ) {
         event.preventDefault();
       }
     });

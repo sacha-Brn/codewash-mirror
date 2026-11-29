@@ -15,9 +15,7 @@ index.html
 # ces fichiers, lance `npm run format`, puis retire sa ligne ici.
 # Cette liste ne doit que RÉTRÉCIR : n'y ajoute jamais de nouveau fichier.
 # ------------------------------------------------------------------
-electron/main.cjs
 postcss.config.js
-src/App.jsx
 src/components/drawers/CosmeticsDrawer.jsx
 src/components/drawers/MenuDrawer.jsx
 src/components/drawers/MenuDrawer_old.jsx
@@ -34,11 +32,9 @@ src/components/ui/PixelHeart.jsx
 src/components/ui/SafeImage.jsx
 src/constants/achievements.js
 src/constants/assets.js
-src/constants/gameData.jsx
 src/index.css
 src/utils/achievementUtils.js
 src/utils/gameUtils.js
 src/utils/mobDisplayUtils.js
-src/utils/soundManager.js
 tailwind.config.js
 .github/workflows/build-exe.yml
