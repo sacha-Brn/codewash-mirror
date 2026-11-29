@@ -106,6 +106,7 @@ la cible Windows. Le plus simple est de passer par une machine Windows ou par la
 4. Répondre aux défis pour infliger des dégâts au monstre.
 5. Gagner de l'expérience, monter de niveau, débloquer des succès.
 6. Utiliser les tiroirs pour les profils, les options et les cosmétiques.
+7. Changer de langue avec le bouton 文A, sous le bouton des réglages (anglais, français).
 
 | Compétence | Principe |
 |---|---|
@@ -196,6 +197,8 @@ refactoring en profondeur (DEBT-16). Carte détaillée du code : section 1 de `d
   caractérisation, on corrige ensuite dans une PR séparée.
 - Pas de changement du format de sauvegarde sans migration.
 - Tout nouveau code est couvert à 100 % par des tests, et au moins 80 % du code modifié.
+- Aucun texte affiché en dur : `t('clé')` et une entrée dans chaque fichier de langue
+  (`docs/HOW_TO_ADD_A_LANGUAGE.md`).
 
 ### Avant de pousser
 ```bash
@@ -229,6 +232,7 @@ ne sont pas encore formatés. **Quand tu modifies l'un d'eux** : `npm run format
 | [`docs/DEBT.md`](docs/DEBT.md) | Registre de dette : carte du code, métriques, matrice des risques, plan d'attaque |
 | [`docs/adr/`](docs/adr/README.md) | Décisions d'architecture (ADR) |
 | [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | Démarrage et fluidité : mesures avant / après, règles pour les assets et les animations |
+| [`docs/HOW_TO_ADD_A_LANGUAGE.md`](docs/HOW_TO_ADD_A_LANGUAGE.md) | Traduction : ajouter une langue (sans code), ajouter un texte, ce qui reste en anglais |
 | [`MICROPHONE_FEATURE.md`](CodeWashGame/CodeWashGame/docs/MICROPHONE_FEATURE.md) | Fonctionnement du micro (document d'origine) |
 
 ## Dépannage
@@ -253,7 +257,8 @@ avant toute suppression.
 
 - Le `.exe` portable se décompresse à chaque lancement (≈ 2 s estimées pour 56 Mo d'assets) ;
   les auras animées des monstres restent coûteuses sur un PC lent (DEBT-27, DEBT-33).
-- Textes en dur, en anglais (DEBT-25).
+- Interface en anglais et en français ; noms des monstres, mots à lire et à épeler, et questions du
+  quiz restent en anglais (DEBT-25).
 - `App.jsx` (1 492 lignes) et `SkillCard.jsx` (complexité 107) sont les points chauds du
   refactoring (DEBT-13, DEBT-31).
 - 31 vulnérabilités `npm audit`, toutes dans l'outillage de développement (DEBT-23). Ne pas lancer
