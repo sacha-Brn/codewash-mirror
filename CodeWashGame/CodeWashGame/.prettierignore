@@ -32,7 +32,6 @@ src/components/ui/PixelHeart.jsx
 src/components/ui/SafeImage.jsx
 src/constants/achievements.js
 src/constants/assets.js
-src/index.css
 src/utils/achievementUtils.js
 src/utils/gameUtils.js
 src/utils/mobDisplayUtils.js
