@@ -199,6 +199,7 @@ Score = impact × probabilité. Seuils : **15-25 critique**, 8-14 élevé, 1-7 f
 | DEBT-29 | 2 | 3 | 6 | Faible | Données de compatibilité périmées |
 | DEBT-32 | 2 | 3 | 6 | Faible | Correctifs à appliquer deux fois |
 | DEBT-10 | 1 | 5 | 5 | Faible | Diffs bruités dans le code d'origine |
+| DEBT-34 | 2 | 2 | 4 | Faible | Retour d'erreur trompeur sans micro |
 | DEBT-05 | 2 | 1 | 2 | Faible | Seulement si un jeu démarre sans compétence |
 
 ### 3.2 Plan d'attaque par phases
@@ -273,7 +274,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | [DEBT-22](#debt-22) | Le bouton Bug n'affiche qu'un message | `src/components/modals/BugReportModal.jsx` | Moyen | Moyen | XL | P1 | En cours (`feature/bug-reporting`) |
 | [DEBT-23](#debt-23) | 31 vulnérabilités `npm audit` (outillage de dev) | `package.json`, `package-lock.json` | Moyen | Moyen | L | P2 | Identifié |
 | [DEBT-24](#debt-24) | Double dossier `CodeWashGame/CodeWashGame` | racine du dépôt | Faible | Élevé | M | P2 | Accepté (pour l'instant) |
-| [DEBT-25](#debt-25) | Textes en dur dans les composants | `src/components/*`, `App.jsx` | Moyen | Élevé | XL | P1 | Identifié |
+| [DEBT-25](#debt-25) | Textes en dur dans les composants | `src/components/*`, `App.jsx` | Moyen | Élevé | XL | P1 | En cours (`feature/translation`) |
 | [DEBT-26](#debt-26) | Branding et assets Minecraft en dur | `gameData.jsx`, `public/` | Moyen | Élevé | XL | P2 | Identifié |
 | [DEBT-27](#debt-27) | Assets très lourds, démarrage lent | `public/assets/` (242 Mo) | Élevé | Élevé | XL | P1 | En cours (`feature/performance`) |
 | [DEBT-28](#debt-28) | Version de Node non alignée | README, CI, `.nvmrc`, `package.json` | Faible | Moyen | M | P2 | Résolu (`1a4de0d`, PR #9) |
@@ -282,6 +283,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | [DEBT-31](#debt-31) | `SkillCard` de complexité 107 | `src/components/skills/SkillCard.jsx:65` | Élevé | Élevé | XL | P1 | Identifié |
 | [DEBT-32](#debt-32) | Bloc de 25 lignes dupliqué | `src/components/drawers/CosmeticsDrawer.jsx:152,259` | Faible | Moyen | M | P2 | Identifié |
 | [DEBT-33](#debt-33) | Auras des monstres animées en `box-shadow` | `src/components/ui/GlobalStyles.jsx` (`aura-*-cycle`) | Moyen | Élevé | L | P3 | Identifié |
+| [DEBT-34](#debt-34) | Un refus du micro compte comme une mauvaise lecture | `src/components/skills/SkillCard.jsx` (détection de mauvaise réponse) | Faible | Faible | S | P3 | Identifié |
 
 ---
 
@@ -443,7 +445,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Effort** : M au total, réparti au fil des PR.
 - **Priorité** : P3.
 - **Statut** : Accepté (cliquet en place).
-- **Mesure de suivi** : nombre de lignes dans la section cliquet de `.prettierignore`. Départ : 29 le 2026-11-27. 20 le 2026-11-29 (mission Performance). Objectif : 0.
+- **Mesure de suivi** : nombre de lignes dans la section cliquet de `.prettierignore`. Départ : 29 le 2026-11-27. 20 le 2026-11-29 (mission Performance), 10 le même jour (mission Translation). Objectif : 0.
 
 ### DEBT-11
 
@@ -640,8 +642,12 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé.
 - **Effort** : XL (2 jours).
 - **Priorité** : P1.
-- **Statut** : Identifié.
-- **Piste** : fichiers de langue (`en.json`, `fr.json`), une fonction de traduction unique, langues découvertes automatiquement pour qu'en ajouter une soit trivial.
+- **Statut** : En cours (`feature/translation`). Guide : `docs/HOW_TO_ADD_A_LANGUAGE.md`, décisions : ADR 0003.
+  - 288 textes dans `src/i18n/locales/en.json`, traduits en français (`fr.json`) ; langues découvertes automatiquement ;
+  - bouton de langue dans le menu principal, choix mémorisé ;
+  - textes retirés des constantes (succès, compétences, effets de bordure) : les fichiers de langue sont la seule source ;
+  - tests : clés identiques dans chaque langue, paramètres identiques, chaque clé utilisée existe.
+- **Reste, volontairement en anglais** : noms des monstres (aussi clés d'assets), mots à lire et à épeler (contenu pédagogique, reconnaissance vocale `en-US`), questions du quiz (Open Trivia DB), e-mail technique du rapport de bug.
 
 ### DEBT-26
 
@@ -749,6 +755,19 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Statut** : Identifié pendant la mission Performance (2026-11-29).
 - **Piste** : dessiner chaque aura une fois (dégradé ou image) et n'animer que son `opacity` ou sa rotation (`transform`), que le navigateur calcule sur la carte graphique. Mesurer avec `npm run perf:measure`.
 
+### DEBT-34
+
+**Un refus du micro compte comme une mauvaise lecture**
+
+- **Emplacement** : `src/components/skills/SkillCard.jsx`, effet qui détecte une mauvaise réponse en lecture (il compare `spokenText` à la réponse attendue).
+- **Problème** : `App.jsx` met dans `spokenText` à la fois le texte reconnu et des états du micro (`'Listening...'`, `'Mic Off'`, `'Mic permission denied'`, `'Mic not available'`). L'effet n'exclut que les deux premiers : si le micro est refusé ou absent, le message d'état est traité comme une réponse prononcée, donc comme une mauvaise lecture (retour visuel d'erreur).
+- **Impact** : Faible. Retour d'erreur trompeur quand le micro ne marche pas.
+- **Risque** : Faible. Seulement sans micro ou sans autorisation.
+- **Effort** : S.
+- **Priorité** : P3.
+- **Statut** : Identifié pendant la mission Translation (2026-11-29). Non corrigé : il faut d'abord un test de caractérisation de cet effet.
+- **Piste** : séparer l'état du micro (`micStatus`) du texte reconnu (`spokenText`), au lieu de mélanger les deux dans la même variable.
+
 ---
 
 ## 5. Historique
@@ -763,6 +782,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | 2026-11-29 | Second registre ajouté sur `main` (commit `29e1bc3`, `DET-001` à `DET-023`) : carte du code, métriques avec couverture, matrice des risques, plan par phases. |
 | 2026-11-29 | **Fusion des deux registres** dans ce fichier : numérotation `DEBT-xx` conservée, DEBT-13 à DEBT-32 ajoutés, statuts mis à jour selon les PR en attente. |
 | 2026-11-29 | Mission Performance (`feature/performance`) : DEBT-27 en cours, DEBT-33 ajoutée. Cliquet Prettier : 7 fichiers formatés en le modifiant (29 → 20, voir DEBT-10). |
+| 2026-11-29 | Mission Translation (`feature/translation`) : DEBT-25 en cours, DEBT-34 ajoutée. Cliquet Prettier : 10 fichiers de plus (20 → 10). |
 
 ---
 

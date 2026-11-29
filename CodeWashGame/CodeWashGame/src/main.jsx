@@ -7,6 +7,7 @@ import '@fontsource/vt323';
 import './index.css';
 import { appLogCollector, installLogCollector } from './bugReport/logCollector';
 import { startLoadingScreen } from './loading/loadingScreen';
+import { I18nProvider } from './i18n/I18nProvider';
 
 // Les erreurs et avertissements sont mémorisés pour être joints aux rapports de bug.
 installLogCollector(appLogCollector);
@@ -15,7 +16,9 @@ const root = document.getElementById('root');
 
 ReactDOM.createRoot(root).render(
   <React.StrictMode>
-    <App />
+    <I18nProvider>
+      <App />
+    </I18nProvider>
   </React.StrictMode>,
 );
 

@@ -788,14 +788,13 @@ export const HOMOPHONES = {
 };
 export const MOB_KEYS = Object.keys(HOSTILE_MOBS);
 
+// Display texts (fantasyName, actionName, taskDescription, name) are in the language files:
+// src/i18n/locales/*.json, keys skills.<id>.*. See docs/HOW_TO_ADD_A_LANGUAGE.md.
 export const SKILL_DATA = [
   {
     id: 'reading',
     name: 'Reading',
     class: 'Reading',
-    fantasyName: 'Enchanting Table',
-    actionName: 'Enchant!',
-    taskDescription: 'Speak the ancient words to channel enchantments and vanquish your foes!',
     img: BASE_ASSETS.skillIcons['Reading'],
     colorStyle: { background: 'linear-gradient(to bottom, #7e22ce, #3730a3)' },
     accent: 'text-purple-400',
@@ -808,9 +807,6 @@ export const SKILL_DATA = [
     id: 'math',
     name: 'Math',
     class: 'Math',
-    fantasyName: 'Redstone',
-    actionName: 'Calculate!',
-    taskDescription: 'Power up your redstone circuits to activate traps and outsmart hostile mobs!',
     img: BASE_ASSETS.skillIcons['Math'],
     colorStyle: { background: 'linear-gradient(to bottom, #b91c1c, #9a3412)' },
     accent: 'text-red-400',
@@ -823,9 +819,6 @@ export const SKILL_DATA = [
     id: 'writing',
     name: 'Writing',
     class: 'Spelling',
-    fantasyName: 'Crafting Table',
-    actionName: 'Craft!',
-    taskDescription: 'Spell out the recipe to forge legendary weapons and armor!',
     img: BASE_ASSETS.skillIcons['Writing'],
     colorStyle: { background: 'linear-gradient(to bottom, #0369a1, #1e40af)' },
     accent: 'text-cyan-400',
@@ -838,9 +831,6 @@ export const SKILL_DATA = [
     id: 'cleaning',
     name: 'Cleaning',
     class: 'Cleaning',
-    fantasyName: 'Chest Management',
-    actionName: 'Organize!',
-    taskDescription: 'Sort your loot and prepare your inventory for the adventures ahead!',
     img: BASE_ASSETS.skillIcons['Cleaning'],
     colorStyle: { background: 'linear-gradient(to bottom, #059669, #15803d)' },
     accent: 'text-emerald-400',
@@ -853,9 +843,6 @@ export const SKILL_DATA = [
     id: 'memory',
     name: 'Memory',
     class: 'Memory',
-    fantasyName: "Match n' Hatch",
-    actionName: 'Match!',
-    taskDescription: 'Find the matching pairs to hatch rare creatures for your farm!',
     img: BASE_ASSETS.skillIcons['Memory'],
     colorStyle: { background: 'linear-gradient(to bottom, #db2777, #be123c)' },
     accent: 'text-pink-400',
@@ -868,9 +855,6 @@ export const SKILL_DATA = [
     id: 'patterns',
     name: 'Patterns',
     class: 'Patterns',
-    fantasyName: 'Logic Building',
-    actionName: 'Solve!',
-    taskDescription: 'Decipher the sequence to unlock ancient mechanisms and hidden treasures!',
     img: BASE_ASSETS.skillIcons['Patterns'],
     colorStyle: { background: 'linear-gradient(to bottom, #ea580c, #c2410c)' },
     accent: 'text-orange-400',

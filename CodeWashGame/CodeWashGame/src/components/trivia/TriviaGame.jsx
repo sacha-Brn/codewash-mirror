@@ -3,6 +3,7 @@ import { Brain, X } from 'lucide-react';
 import { DIFFICULTIES, QUESTIONS_PER_GAME, fetchQuestions } from '../../trivia/triviaApi';
 import { answerState, currentQuestion, initialState, triviaReducer } from '../../trivia/triviaGame';
 import { playClick, playFail, playSuccessfulHit } from '../../utils/soundManager';
+import { useTranslation } from '../../i18n/useTranslation';
 
 // Services réels ; les tests en passent des versions simulées via la prop `services`.
 const defaultServices = {
@@ -12,12 +13,10 @@ const defaultServices = {
   playWrong: playFail,
 };
 
-const ERROR_MESSAGES = {
-  network: 'Could not reach the trivia server. Check your internet connection.',
-  'rate-limit': 'Too many requests. Please wait 5 seconds and try again.',
-  'no-results': 'Not enough questions available. Try another difficulty.',
-};
-const GENERIC_ERROR = 'The trivia server returned an error. Please try again.';
+// Codes d'erreur connus -> clés trivia.errors.<code> ; les autres -> trivia.errors.generic.
+// Les questions elles-mêmes viennent d'Open Trivia DB, qui n'existe qu'en anglais.
+const KNOWN_ERRORS = ['network', 'rate-limit', 'no-results'];
+const errorKey = (code) => `trivia.errors.${KNOWN_ERRORS.includes(code) ? code : 'generic'}`;
 
 const ANSWER_STYLES = {
   idle: 'bg-stone-800 border-stone-600 hover:bg-stone-700',
@@ -29,6 +28,7 @@ const buttonClass =
   'px-6 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-2xl uppercase tracking-wider';
 
 const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
+  const { t } = useTranslation();
   const [state, dispatch] = useReducer(triviaReducer, initialState);
 
   if (!isOpen) return null;
@@ -69,7 +69,7 @@ const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
         <button
           type="button"
           onClick={close}
-          aria-label="Close"
+          aria-label={t('common.close')}
           className="absolute top-3 right-3 text-stone-400 hover:text-white"
         >
           <X size={24} />
@@ -81,11 +81,11 @@ const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
             id="trivia-title"
             className="text-3xl font-bold text-slate-300 uppercase tracking-wider"
           >
-            Trivia
+            {t('trivia.title')}
           </h2>
           {question && (
             <span className="ml-auto mr-8 text-xl text-stone-400">
-              Question {state.index + 1}/{total} · Score {state.score}
+              {t('trivia.progress', { index: state.index + 1, total, score: state.score })}
             </span>
           )}
         </div>
@@ -93,9 +93,13 @@ const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
         {state.status === 'setup' && (
           <div className="text-center space-y-4">
             <p className="text-xl text-stone-400">
-              Answer {QUESTIONS_PER_GAME} general knowledge questions. Choose a difficulty:
+              {t('trivia.intro', { count: QUESTIONS_PER_GAME })}
             </p>
-            <div className="flex justify-center gap-2" role="group" aria-label="Difficulty">
+            <div
+              className="flex justify-center gap-2"
+              role="group"
+              aria-label={t('trivia.difficultyLabel')}
+            >
               {DIFFICULTIES.map((difficulty) => (
                 <button
                   key={difficulty}
@@ -108,27 +112,27 @@ const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
                       : 'bg-stone-800 border-stone-600 hover:bg-stone-700'
                   }`}
                 >
-                  {difficulty}
+                  {t(`trivia.difficulty.${difficulty}`)}
                 </button>
               ))}
             </div>
             <button type="button" onClick={start} className={buttonClass}>
-              Start
+              {t('trivia.start')}
             </button>
           </div>
         )}
 
         {state.status === 'loading' && (
-          <p className="text-center text-2xl animate-pulse">Loading questions…</p>
+          <p className="text-center text-2xl animate-pulse">{t('trivia.loading')}</p>
         )}
 
         {state.status === 'error' && (
           <div className="text-center space-y-4">
             <p role="alert" className="text-xl text-red-400">
-              {ERROR_MESSAGES[state.error] ?? GENERIC_ERROR}
+              {t(errorKey(state.error))}
             </p>
             <button type="button" onClick={start} className={buttonClass}>
-              Try again
+              {t('trivia.retry')}
             </button>
           </div>
         )}
@@ -165,7 +169,7 @@ const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
                   }}
                   className={buttonClass}
                 >
-                  {state.index + 1 < total ? 'Next' : 'See score'}
+                  {state.index + 1 < total ? t('trivia.next') : t('trivia.seeScore')}
                 </button>
               </div>
             )}
@@ -174,19 +178,17 @@ const TriviaGame = ({ isOpen, onClose, services = defaultServices }) => {
 
         {state.status === 'finished' && (
           <div className="text-center space-y-4">
-            <p className="text-3xl">
-              Score: {state.score}/{total}
-            </p>
+            <p className="text-3xl">{t('trivia.score', { score: state.score, total })}</p>
             <div className="flex justify-center gap-3">
               <button type="button" onClick={start} className={buttonClass}>
-                Play again
+                {t('trivia.playAgain')}
               </button>
               <button
                 type="button"
                 onClick={() => dispatch({ type: 'back-to-setup' })}
                 className="px-6 py-2 bg-stone-700 hover:bg-stone-600 text-white rounded-lg text-2xl uppercase tracking-wider"
               >
-                Change difficulty
+                {t('trivia.changeDifficulty')}
               </button>
             </div>
           </div>
