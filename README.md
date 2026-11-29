@@ -8,7 +8,18 @@ reçu entièrement « vibe-codé » et en cours de nettoyage selon le protocole 
   dans un navigateur Chromium et sous Linux (voir plus bas).
 - **Code source** : [`CodeWashGame/CodeWashGame/`](CodeWashGame/CodeWashGame/)
   (double imbrication héritée du livrable d'origine, conservée volontairement pour
-  l'instant — voir `docs/DEBT.md`).
+  l'instant — voir `docs/DEBT.md`, DEBT-24).
+
+## Sommaire
+
+- [Démarrage rapide](#démarrage-rapide--5-minutes)
+- [Utilisation](#utilisation)
+- [Structure du dépôt](#structure-du-dépôt)
+- [Architecture](#architecture)
+- [Contribuer](#contribuer)
+- [Documentation](#documentation)
+- [Dépannage](#dépannage)
+- [Limites connues](#limites-connues)
 
 ---
 
@@ -85,13 +96,38 @@ la cible Windows. Le plus simple est de passer par une machine Windows ou par la
 
 ---
 
+## Utilisation
+
+1. Ouvrir la page ou lancer l'exécutable Electron.
+2. Choisir ou créer un profil (3 profils indépendants).
+3. Sélectionner une carte de compétence.
+4. Répondre aux défis pour infliger des dégâts au monstre.
+5. Gagner de l'expérience, monter de niveau, débloquer des succès.
+6. Utiliser les tiroirs pour les profils, les options et les cosmétiques.
+
+| Compétence | Principe |
+|---|---|
+| Lecture | Lire à voix haute le mot affiché (micro, Web Speech API) |
+| Calcul | Résoudre des opérations de difficulté progressive |
+| Écriture | Écrire ou épeler des mots |
+| Rangement | Organiser des objets |
+| Mémoire | Retrouver des paires de cartes |
+| Motifs | Reproduire une séquence |
+
+La compétence Lecture dépend des autorisations micro du navigateur et du système. Voir
+[`MICROPHONE_FEATURE.md`](CodeWashGame/CodeWashGame/docs/MICROPHONE_FEATURE.md).
+
+---
+
 ## Structure du dépôt
 
 ```
 .
 ├── .github/workflows/ci.yml      # CI : lint, format, tests + couverture, build, audit
 ├── .github/workflows/codeql.yml  # analyse de sécurité CodeQL
-├── docs/DEBT.md                  # registre de dette technique
+├── docs/
+│   ├── DEBT.md                   # registre de dette technique
+│   └── adr/                      # décisions d'architecture (ADR)
 ├── README.md                     # ce fichier
 └── CodeWashGame/CodeWashGame/
     ├── electron/main.cjs         # processus principal Electron (fenêtre, raccourcis)
@@ -112,16 +148,46 @@ La progression est stockée dans le `localStorage` du navigateur / de la fenêtr
 Pour repartir de zéro : bouton de réinitialisation du jeu, ou DevTools →
 Application → Local Storage → supprimer les clés.
 
+## Architecture
+
+```mermaid
+flowchart TD
+    Entry[src/main.jsx] --> App[src/App.jsx]
+    App --> Skill[components/skills/SkillCard.jsx]
+    App --> Drawers[components/drawers/*]
+    App --> Modals[components/modals/*]
+    App --> Profile[components/profile/*]
+    App --> GameUtils[utils/gameUtils.js]
+    App --> AchievementUtils[utils/achievementUtils.js]
+    App --> Sound[utils/soundManager.js]
+    GameUtils --> Data[constants/gameData.jsx]
+    AchievementUtils --> Achievements[constants/achievements.js]
+    App --> Storage[(localStorage)]
+    Skill --> Audio[(Audio API)]
+    App --> Speech[(Web Speech API)]
+    App --> Fullscreen[(Fullscreen API)]
+    Electron[electron/main.cjs] --> Dist[dist/index.html]
+    Vite[vite.config.js] --> Dist
+```
+
+Les entrées/sorties (stockage, audio, micro, plein écran, temps, hasard) sont aujourd'hui
+mélangées à la logique. Toute fonction qui les utilise doit être rendue injectable avant un
+refactoring en profondeur (DEBT-16). Carte détaillée du code : section 1 de `docs/DEBT.md`.
+
 ## Contribuer
 
 ### Règles
 - `main` est protégée : on passe toujours par une branche et une **PR relue par l'autre membre**.
+  On ne pousse jamais directement sur `main`.
+- On part de `main` à jour : `git checkout main && git pull`.
 - Une branche et une PR par intention. Pas de merge si la CI est rouge.
 - Messages de commit : `[+]Add/…` (ajout), `[*]Fix/…` (correction ou modification), `[-]Remove/…` (suppression).
 - Chaque refactoring ou correction référence l'entrée du registre de dette (`DEBT-xx` dans `docs/DEBT.md`)
   et met à jour son statut.
 - **Pas de refactoring sans test** : on fige d'abord le comportement actuel par un test de
   caractérisation, on corrige ensuite dans une PR séparée.
+- Pas de changement du format de sauvegarde sans migration.
+- Tout nouveau code est couvert à 100 % par des tests, et au moins 80 % du code modifié.
 
 ### Avant de pousser
 ```bash
@@ -147,3 +213,42 @@ Toute exception à un contrôle est une dette et doit être notée dans `docs/DE
 Les fichiers listés en bas de `CodeWashGame/CodeWashGame/.prettierignore` datent du projet reçu et
 ne sont pas encore formatés. **Quand tu modifies l'un d'eux** : `npm run format`, puis retire sa ligne de
 `.prettierignore`, dans un commit à part. Les nouveaux fichiers sont toujours vérifiés.
+
+## Documentation
+
+| Document | Contenu |
+|---|---|
+| [`docs/DEBT.md`](docs/DEBT.md) | Registre de dette : carte du code, métriques, matrice des risques, plan d'attaque |
+| [`docs/adr/`](docs/adr/README.md) | Décisions d'architecture (ADR) |
+| [`MICROPHONE_FEATURE.md`](CodeWashGame/CodeWashGame/docs/MICROPHONE_FEATURE.md) | Fonctionnement du micro (document d'origine) |
+
+## Dépannage
+
+**`npm ci` échoue** : vérifier la version de Node (`node -v`, 22 attendu), puis
+`rm -rf node_modules && npm ci`.
+
+**Assets absents dans Electron** : relancer `npm run build`, vérifier que `base: './'` est conservé
+dans `vite.config.js` et que `electron/main.cjs` charge `dist/index.html`.
+
+**Images ou sons absents en mode web** : ouvrir le jeu à la racine (`http://localhost:5173/`),
+pas sous un sous-chemin (DEBT-07).
+
+**Le micro ne fonctionne pas** : autoriser le micro dans le navigateur et le système, utiliser
+Chrome ou Edge, vérifier l'entrée audio.
+
+**Une sauvegarde semble corrompue** : les sauvegardes sont des JSON stockés sous des clés
+`localStorage` commençant par `heroSkills_`. Copier leur contenu depuis les outils de développement
+avant toute suppression.
+
+## Limites connues
+
+- Démarrage lent : environ 242 Mo d'assets, dont 191 Mo de musique WAV (DEBT-27).
+- Textes en dur, en anglais (DEBT-25).
+- `App.jsx` (1 492 lignes) et `SkillCard.jsx` (complexité 107) sont les points chauds du
+  refactoring (DEBT-13, DEBT-31).
+- 31 vulnérabilités `npm audit`, toutes dans l'outillage de développement (DEBT-23). Ne pas lancer
+  `npm audit fix --force` sans tests.
+- Protection de `main` configurée sur le dépôt miroir seulement, faute de droits administrateur sur
+  le dépôt de l'école.
+
+La liste complète est dans le [registre de dette](docs/DEBT.md).
