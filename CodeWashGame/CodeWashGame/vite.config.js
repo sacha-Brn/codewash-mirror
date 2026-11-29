@@ -20,12 +20,13 @@ export default defineConfig({
       // Règle : on ne les baisse JAMAIS (sinon, entrée dans docs/DEBT.md) ;
       // on les remonte quand la couverture progresse.
       // Historique : 2026-11-27 base stmts 47.6 / branches 44.8 / funcs 40.7 / lignes 50.0 ;
-      // 2026-11-28 (Bug Reporting) stmts 53.0 / branches 49.3 / funcs 48.0 / lignes 55.2.
+      // 2026-11-28 (Bug Reporting) stmts 53.0 / branches 49.3 / funcs 48.0 / lignes 55.2 ;
+      // 2026-11-29 (Performance + Translation) stmts 63.0 / branches 58.1 / funcs 59.6 / lignes 63.0.
       thresholds: {
-        statements: 50,
-        branches: 46,
-        functions: 45,
-        lines: 52,
+        statements: 62,
+        branches: 57,
+        functions: 58,
+        lines: 62,
       },
     },
   },

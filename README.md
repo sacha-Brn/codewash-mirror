@@ -150,6 +150,9 @@ La compétence Lecture dépend des autorisations micro du navigateur et du syst�
 | Fonctionnalité | Guide |
 |---|---|
 | Signaler un bug (bouton **Bug** du menu) : configuration du contact, réception, tests | [`docs/BUG_REPORTING.md`](docs/BUG_REPORTING.md) |
+| Quiz de culture générale (bouton cerveau) : jouer, architecture, ajouter un mini-jeu | [`docs/TRIVIA.md`](docs/TRIVIA.md) |
+| Changer de langue (bouton 文A), ajouter une langue | [`docs/HOW_TO_ADD_A_LANGUAGE.md`](docs/HOW_TO_ADD_A_LANGUAGE.md) |
+| Écran de chargement, démarrage et fluidité | [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) |
 
 ## Où sont les données du joueur ?
 
@@ -212,7 +215,7 @@ C'est exactement ce que lance la CI.
 | ESLint | une erreur ou un avertissement | `eslint.config.js` |
 | Prettier | un fichier non formaté (hors liste de `.prettierignore`) | `.prettierrc.json` |
 | Tests | un test échoue | `src/**/__tests__/` |
-| Couverture | instructions < 45 %, branches < 42 %, fonctions < 38 %, lignes < 47 % | `vite.config.js` → `coverage.thresholds` |
+| Couverture | instructions < 62 %, branches < 57 %, fonctions < 58 %, lignes < 62 % | `vite.config.js` → `coverage.thresholds` |
 | Build | la compilation échoue | `vite.config.js` |
 | Audit | vulnérabilité ≥ *high* dans les dépendances livrées | — |
 | CodeQL | alerte de sécurité (onglet Security) | `.github/workflows/codeql.yml` |
@@ -229,6 +232,9 @@ ne sont pas encore formatés. **Quand tu modifies l'un d'eux** : `npm run format
 
 | Document | Contenu |
 |---|---|
+| [`CHANGELOG.md`](CHANGELOG.md) | Ce qui a changé depuis le projet reçu |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Modules, démarrage, données sauvegardées, « où modifier quoi » |
+| [`docs/RUNBOOK.md`](docs/RUNBOOK.md) | Livrer (web, `.exe`), vérifier après un build, pannes connues, récupérer une sauvegarde |
 | [`docs/DEBT.md`](docs/DEBT.md) | Registre de dette : carte du code, métriques, matrice des risques, plan d'attaque |
 | [`docs/adr/`](docs/adr/README.md) | Décisions d'architecture (ADR) |
 | [`docs/PERFORMANCE.md`](docs/PERFORMANCE.md) | Démarrage et fluidité : mesures avant / après, règles pour les assets et les animations |
