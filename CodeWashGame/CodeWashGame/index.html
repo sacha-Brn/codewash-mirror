@@ -4,9 +4,82 @@
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>eliott-rpg-game</title>
+    <title>Level Up RPG</title>
+    <!--
+      Écran de chargement (mission Performance, DEBT-27) : écrit ici, et non en React, pour
+      s'afficher dès l'arrivée de la page, avant le téléchargement du code. Il est piloté ensuite
+      par src/loading/loadingScreen.js. Volontairement sans texte : rien à traduire.
+    -->
+    <style>
+      html,
+      body {
+        margin: 0;
+        background: #1c1917;
+      }
+      .loading-screen {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 28px;
+        background: #1c1917;
+        color: #facc15;
+        font-family: 'VT323', 'Courier New', monospace;
+        transition: opacity 300ms ease-out;
+      }
+      .loading-screen.is-done {
+        opacity: 0;
+        pointer-events: none;
+      }
+      .loading-screen__title {
+        margin: 0;
+        font-size: 72px;
+        letter-spacing: 0.3em;
+        text-shadow: 4px 4px 0 #000;
+      }
+      .loading-screen__track {
+        width: min(480px, 80vw);
+        height: 28px;
+        border: 4px solid #57534e;
+        background: #0c0a09;
+        overflow: hidden;
+      }
+      .loading-screen__bar {
+        height: 100%;
+        background: #facc15;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 200ms ease-out;
+      }
+      .loading-screen__percent {
+        font-size: 40px;
+        color: #e7e5e4;
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .loading-screen,
+        .loading-screen__bar {
+          transition: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div
+      class="loading-screen"
+      data-loading-screen
+      role="progressbar"
+      aria-label="Level Up RPG"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      aria-valuenow="0"
+    >
+      <p class="loading-screen__title">LEVEL UP!</p>
+      <div class="loading-screen__track"><div class="loading-screen__bar" data-loading-bar></div></div>
+      <span class="loading-screen__percent" data-loading-percent>0 %</span>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>

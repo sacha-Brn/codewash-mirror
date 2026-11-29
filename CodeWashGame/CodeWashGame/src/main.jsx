@@ -6,12 +6,18 @@ import App from './App.jsx';
 import '@fontsource/vt323';
 import './index.css';
 import { appLogCollector, installLogCollector } from './bugReport/logCollector';
+import { startLoadingScreen } from './loading/loadingScreen';
 
 // Les erreurs et avertissements sont mémorisés pour être joints aux rapports de bug.
 installLogCollector(appLogCollector);
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+
+ReactDOM.createRoot(root).render(
   <React.StrictMode>
     <App />
   </React.StrictMode>,
 );
+
+// L'écran de chargement de index.html reste affiché jusqu'à ce que le menu soit complet.
+startLoadingScreen({ screen: document.querySelector('[data-loading-screen]'), root });

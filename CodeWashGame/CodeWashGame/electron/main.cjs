@@ -14,7 +14,13 @@ function createWindow() {
     },
     // Remove menu bar for cleaner experience
     autoHideMenuBar: true,
+    // Performance (DEBT-27): no white window while the page loads. The window appears on its
+    // first paint, which is the loading screen written in index.html, on the game's background.
+    show: false,
+    backgroundColor: '#1c1917',
   });
+
+  mainWindow.once('ready-to-show', () => mainWindow.show());
 
   // Load the built game
   mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
