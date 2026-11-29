@@ -8,7 +8,7 @@ personne responsable du jeu.
 ## Pour le joueur
 
 1. Menu principal → bouton **Bug**.
-2. Remplir le formulaire :
+2. Remplir le formulaire (libellés en anglais ci-dessous ; en français, ils sont traduits) :
 
    | Champ | Obligatoire | Contenu |
    |---|---|---|

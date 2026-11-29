@@ -155,6 +155,7 @@ Prises sur `main` avec les 59 tests de caractérisation déjà mergés.
 |---|---|---|---:|---|---:|---:|---|
 | 2026-11-25 | Reçu (`afd0585`) | – | 5 832 | 14 fonctions > 10 (max 107) | 5,95 % | 0 % | État initial |
 | 2026-11-29 | `main` | DEBT-14 | – | inchangé | – | 50,03 % | 59 tests de caractérisation |
+| 2026-11-29 | 8 PR + Performance + Translation (`docs/handover`) | DEBT-14, 25, 27 | 8 160 (JSX 6 745, JS 1 415) | 17 fonctions > 10 (max 108) | 1,81 % | 63,0 % | 389 tests. Assets 242 → 55 Mo. **Hausse des lignes** : formatage Prettier de 19 fichiers (les longues lignes sont coupées) et 3 fonctionnalités (bug, quiz, traduction). **Points chauds inchangés** : `SkillCard` et `App.jsx` restent à découper (DEBT-31, DEBT-13). |
 
 ---
 
@@ -270,7 +271,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | [DEBT-18](#debt-18) | Catalogue de contenus et d'assets en dur | `src/constants/gameData.jsx` | Moyen | Moyen | XL | P2 | Identifié |
 | [DEBT-19](#debt-19) | Timers, voix et sons sans cycle de vie commun | `App.jsx`, `SkillCard.jsx` | Élevé | Moyen | XL | P1 | Identifié |
 | [DEBT-20](#debt-20) | Erreurs audio avalées par `.catch(() => {})` | `soundManager.js`, `SkillCard.jsx` (10 appels) | Moyen | Moyen | M | P2 | Identifié |
-| [DEBT-21](#debt-21) | Packaging Electron sans runbook | `electron/main.cjs`, `package.json` (`build`) | Moyen | Faible | M | P2 | Identifié |
+| [DEBT-21](#debt-21) | Packaging Electron sans runbook, workflow `.exe` jamais exécuté | `electron/main.cjs`, `package.json` (`build`), `build-exe.yml` | Moyen | Faible | M | P2 | En cours (`docs/handover`) |
 | [DEBT-22](#debt-22) | Le bouton Bug n'affiche qu'un message | `src/components/modals/BugReportModal.jsx` | Moyen | Moyen | XL | P1 | En cours (`feature/bug-reporting`) |
 | [DEBT-23](#debt-23) | 31 vulnérabilités `npm audit` (outillage de dev) | `package.json`, `package-lock.json` | Moyen | Moyen | L | P2 | Identifié |
 | [DEBT-24](#debt-24) | Double dossier `CodeWashGame/CodeWashGame` | racine du dépôt | Faible | Élevé | M | P2 | Accepté (pour l'instant) |
@@ -500,7 +501,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé.
 - **Effort** : XL (2 à 4 jours).
 - **Priorité** : P1.
-- **Statut** : En cours. Seuils de couverture bloquants dans la CI (`ci/quality-gates`), à remonter à chaque progrès, jamais à baisser.
+- **Statut** : En cours. Seuils de couverture bloquants dans la CI (`ci/quality-gates`), à remonter à chaque progrès, jamais à baisser. Le 2026-11-29 : 389 tests, 63 % des lignes, seuils remontés à 62 / 57 / 58 / 62 (instructions / branches / fonctions / lignes).
 - **Piste** : tests de caractérisation des combats `SkillCard`, puis d'`App.jsx` et de `soundManager`. Objectif : 80 %.
 
 ### DEBT-15
@@ -586,12 +587,12 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 **Packaging Electron sans runbook**
 
 - **Emplacement** : `electron/main.cjs`, section `build` de `package.json`, `.github/workflows/build-exe.yml`.
-- **Problème** : aucune procédure écrite pour construire, tester et diagnostiquer l'exécutable Windows. Sous Linux, Electron s'arrête à cause du sandbox (contournement documenté dans le README).
+- **Problème** : aucune procédure écrite pour construire, tester et diagnostiquer l'exécutable Windows. Sous Linux, Electron s'arrête à cause du sandbox (contournement documenté dans le README). Le workflow `build-exe.yml` du projet d'origine est dans `CodeWashGame/CodeWashGame/.github/workflows/` : GitHub ne lit que le `.github/` de la racine, il **ne s'est donc jamais exécuté**.
 - **Impact** : Moyen. Échecs difficiles à diagnostiquer, savoir détenu par une seule personne.
 - **Risque** : Faible.
 - **Effort** : M.
 - **Priorité** : P2.
-- **Statut** : Identifié.
+- **Statut** : En cours (`docs/handover`) : `docs/RUNBOOK.md` décrit la construction, la liste de vérification après build et les pannes connues. Reste : déplacer `build-exe.yml` dans `.github/workflows/` à la racine (en adaptant les chemins) pour construire le `.exe` en CI.
 - **Piste** : `RUNBOOK.md` avec la construction, la liste de vérification après build (démarrage, assets, sauvegarde, plein écran, micro) et les pannes connues.
 
 ### DEBT-22
