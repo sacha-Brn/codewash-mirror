@@ -8,6 +8,7 @@ import PixelHeart from './components/ui/PixelHeart';
 import ResetModal from './components/modals/ResetModal';
 import BugReportModal from './components/modals/BugReportModal';
 import TriviaGame from './components/trivia/TriviaGame';
+import LanguageMenu from './components/i18n/LanguageMenu';
 import SettingsDrawer from './components/drawers/SettingsDrawer';
 import CosmeticsDrawer from './components/drawers/CosmeticsDrawer';
 import MenuDrawer from './components/drawers/MenuDrawer';
@@ -1298,6 +1299,16 @@ const App = () => {
       >
         <Sparkles size={48} className="text-purple-400" />
       </button>
+      <LanguageMenu
+        style={{ top: '24px', left: 'calc(24px + 2 * (76px + 12px))' }}
+        onOpen={() => {
+          setIsMenuOpen(false);
+          setIsSettingsOpen(false);
+          setIsCosmeticsOpen(false);
+          playClick();
+        }}
+        onSelect={() => playClick()}
+      />
 
       {/* Player Health Display - Centered */}
       <div
