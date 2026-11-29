@@ -16,21 +16,11 @@ index.html
 # Cette liste ne doit que RÉTRÉCIR : n'y ajoute jamais de nouveau fichier.
 # ------------------------------------------------------------------
 postcss.config.js
-src/components/drawers/MenuDrawer.jsx
 src/components/drawers/MenuDrawer_old.jsx
-src/components/drawers/SettingsDrawer.jsx
-src/components/modals/ResetModal.jsx
-src/components/PhantomEvent.jsx
-src/components/profile/ProfileCard.jsx
-src/components/skills/SkillCard.jsx
-src/components/ui/AchievementToast.jsx
 src/components/ui/MobWithAura.jsx
-src/components/ui/ParentalVerificationModal.jsx
 src/components/ui/PixelHeart.jsx
 src/components/ui/SafeImage.jsx
-src/constants/achievements.js
 src/constants/assets.js
-src/utils/achievementUtils.js
 src/utils/gameUtils.js
 src/utils/mobDisplayUtils.js
 tailwind.config.js
