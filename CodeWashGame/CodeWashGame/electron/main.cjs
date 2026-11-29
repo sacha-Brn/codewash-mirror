@@ -1,4 +1,4 @@
-const { app, BrowserWindow } = require('electron');
+const { app, BrowserWindow, shell } = require('electron');
 const path = require('path');
 
 let mainWindow;
@@ -14,18 +14,33 @@ function createWindow() {
     },
     // Remove menu bar for cleaner experience
     autoHideMenuBar: true,
+    // Performance (DEBT-27): no white window while the page loads. The window appears on its
+    // first paint, which is the loading screen written in index.html, on the game's background.
+    show: false,
+    backgroundColor: '#1c1917',
   });
+
+  mainWindow.once('ready-to-show', () => mainWindow.show());
 
   // Load the built game
   mainWindow.loadFile(path.join(__dirname, '../dist/index.html'));
+
+  // Bug reporting: open mailto: links in the user's e-mail client instead of a new window.
+  // Every other window.open() is blocked.
+  mainWindow.webContents.setWindowOpenHandler(({ url }) => {
+    if (url.startsWith('mailto:')) shell.openExternal(url);
+    return { action: 'deny' };
+  });
 
   // Prevent opening developer tools in production for a cleaner experience
   if (app.isPackaged) {
     mainWindow.webContents.on('before-input-event', (event, input) => {
       // Block F12 and common devtools shortcuts
-      if (input.key === 'F12' || 
-          (input.control && input.shift && input.key === 'I') ||
-          (input.control && input.shift && input.key === 'C')) {
+      if (
+        input.key === 'F12' ||
+        (input.control && input.shift && input.key === 'I') ||
+        (input.control && input.shift && input.key === 'C')
+      ) {
         event.preventDefault();
       }
     });

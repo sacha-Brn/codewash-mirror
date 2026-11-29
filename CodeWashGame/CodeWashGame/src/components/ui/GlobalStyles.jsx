@@ -2,7 +2,13 @@ import React from 'react';
 
 const GlobalStyles = () => (
   <style>{`
-    @import url('https://fonts.googleapis.com/css2?family=VT323&display=swap');
+    /* Performance (DEBT-27) : un tiroir fermé est seulement décalé hors de l'écran. Ses animations
+       (aperçus des bordures et des auras, qui animent box-shadow et filter) tournaient en permanence
+       et occupaient le processeur sans être visibles : elles sont mises en pause. */
+    .drawer-closed,
+    .drawer-closed * {
+      animation-play-state: paused !important;
+    }
 
     body {
       margin: 0;
