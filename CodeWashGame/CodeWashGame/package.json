@@ -17,6 +17,7 @@
     "test:coverage": "vitest run --coverage",
     "preview": "vite preview",
     "bug-report-server": "node scripts/bug-report-server.js",
+    "perf:measure": "node scripts/perf/measure-startup.mjs",
     "electron:dev": "npm run build && electron .",
     "electron:build": "npm run build && electron-builder"
   },
