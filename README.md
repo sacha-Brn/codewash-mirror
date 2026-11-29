@@ -41,8 +41,8 @@ Avec [nvm](https://github.com/nvm-sh/nvm) : `nvm use` à la racine lit le fichie
 ### Installation
 
 ```bash
-git clone git@github.com:sacha-Brn/codewash-mirror.git
-cd codewash-mirror/CodeWashGame/CodeWashGame
+git clone git@github.com:EpitechBachelorPromo2028/B-ING-300-LIL-3-1-codewash-7.git
+cd B-ING-300-LIL-3-1-codewash-7/CodeWashGame/CodeWashGame
 npm ci            # installe exactement les versions du package-lock.json
 ```
 

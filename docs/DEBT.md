@@ -26,7 +26,7 @@ Les chemins de code sont relatifs à `CodeWashGame/CodeWashGame/`. Les numéros 
 | **Risque** | Élevé · Moyen · Faible : probabilité que le problème se produise |
 | **Effort** | S (< 2 h) · M (½ journée) · L (1 jour) · XL (> 1 jour) |
 | **Priorité** | P1 (à traiter maintenant) · P2 (pendant le projet) · P3 (si le temps le permet) |
-| **Statut** | `Identifié` · `Figé` (comportement verrouillé par un test de caractérisation) · `En cours` (correction écrite, PR en attente de merge) · `Résolu` · `Accepté` (laissé volontairement, avec justification) |
+| **Statut** | `Identifié` · `Figé` (comportement verrouillé par un test de caractérisation) · `En cours` (correction commencée ou PR en attente, pas encore terminée) · `Résolu` · `Accepté` (laissé volontairement, avec justification) |
 
 ---
 
@@ -208,8 +208,8 @@ Score = impact × probabilité. Seuils : **15-25 critique**, 8-14 élevé, 1-7 f
 **Phase 1 : stabiliser.** Objectif : rendre chaque modification mesurable et réversible.
 
 1. DEBT-14 : tests de caractérisation (persistance, utilitaires, puis combats `SkillCard`, `App.jsx`,
-   `soundManager`) pour monter de 50 % vers 80 %. **Fait en partie** (59 tests).
-2. DEBT-15 : CI complète (tests, couverture avec seuils, Prettier, CodeQL). **En cours** (`ci/quality-gates`).
+   `soundManager`) pour monter de 50 % vers 80 %. **Fait en partie** : 389 tests, 63 % des lignes le 2026-11-29.
+2. DEBT-15 : CI complète (tests, couverture avec seuils, Prettier, CodeQL). **Fait** (`ci/quality-gates`).
    DEBT-28 et DEBT-30 sont déjà résolus sur `main`.
 3. DEBT-16 : extraire horloge, hasard et adaptateurs (stockage, audio, voix) sans changer les contrats
    publics.
@@ -218,9 +218,9 @@ Sortie attendue : aucun refactoring sans tests, CI verte sur chaque PR.
 
 **Phase 2 : sécuriser les données et les cycles de vie.**
 
-1. DEBT-01, 02, 03 : module `storage` avec lecture sûre et sauvegarde de secours. **En cours**
+1. DEBT-01, 02, 03 : module `storage` avec lecture sûre et sauvegarde de secours. **Fait**
    (`fix/safe-storage`). DEBT-04 ensuite.
-2. DEBT-11 : sons déplacés hors des dossiers doublés. **En cours** (`fix/sound-paths`).
+2. DEBT-11 : sons déplacés hors des dossiers doublés. **Fait** (`fix/sound-paths`).
 3. DEBT-19 : centraliser les timers, nettoyer reconnaissance vocale et audio.
 4. DEBT-20 : rendre les erreurs audio observables.
 5. DEBT-21 : documenter et vérifier le packaging Electron (runbook).
@@ -251,33 +251,33 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 
 | ID | Titre | Emplacement | Impact | Risque | Effort | Priorité | Statut |
 |---|---|---|---|---|---|---|---|
-| [DEBT-01](#debt-01) | Sauvegarde corrompue écrasée sans prévenir | `src/App.jsx` `loadSkills` + effet de sauvegarde | Critique | Moyen | M | P1 | En cours (`fix/safe-storage`) |
-| [DEBT-02](#debt-02) | Écran blanc si les profils sont corrompus | `src/App.jsx:51-52` | Critique | Moyen | S | P1 | En cours (`fix/safe-storage`) |
-| [DEBT-03](#debt-03) | Erreurs attrapées et ignorées au premier lancement | `src/App.jsx` `loadTheme`, `loadStats` | Moyen | Élevé | S | P2 | En cours (`fix/safe-storage`) |
+| [DEBT-01](#debt-01) | Sauvegarde corrompue écrasée sans prévenir | `src/App.jsx` `loadSkills` + effet de sauvegarde | Critique | Moyen | M | P1 | Résolu (`fix/safe-storage`) |
+| [DEBT-02](#debt-02) | Écran blanc si les profils sont corrompus | `src/App.jsx:51-52` | Critique | Moyen | S | P1 | Résolu (`fix/safe-storage`) |
+| [DEBT-03](#debt-03) | Erreurs attrapées et ignorées au premier lancement | `src/App.jsx` `loadTheme`, `loadStats` | Moyen | Élevé | S | P2 | Résolu (`fix/safe-storage`) |
 | [DEBT-04](#debt-04) | Ancienne clé de sauvegarde jamais nettoyée | `src/App.jsx:89,175,188,221` | Faible | Élevé | S | P3 | Figé |
 | [DEBT-05](#debt-05) | `skill_mastery` au palier max sans compétence | `src/constants/achievements.js:105,109` | Faible | Faible | S | P3 | Figé |
 | [DEBT-06](#debt-06) | Date de connexion calculée en UTC | `src/utils/achievementUtils.js:190`, `src/App.jsx:1117` | Moyen | Élevé | S | P2 | Figé |
 | [DEBT-07](#debt-07) | Images et sons perdus sous une URL autre que `/` | ~200 chemins `assets/…` relatifs, `vite.config.js:7` | Moyen | Faible | M | P2 | Identifié |
-| [DEBT-08](#debt-08) | Le thème Spy garde le fond Minecraft | `src/constants/gameData.jsx:205` | Moyen | Élevé | S | P1 | En cours (`fix/spy-theme-background`) |
+| [DEBT-08](#debt-08) | Le thème Spy garde le fond Minecraft | `src/constants/gameData.jsx:205` | Moyen | Élevé | S | P1 | Résolu (`fix/spy-theme-background`) |
 | [DEBT-09](#debt-09) | 4 fichiers de thème référencés mais absents | `src/constants/gameData.jsx` (`THEME_CONFIG`) | Moyen | Élevé | S | P2 | Figé (`test/referenced-assets-exist`) |
 | [DEBT-10](#debt-10) | Code d'origine non formaté (exception au contrôle Prettier) | 29 fichiers listés dans `.prettierignore` | Faible | Élevé | M | P3 | Accepté (cliquet) |
-| [DEBT-11](#debt-11) | Sons introuvables : dossiers `ui/ui` et `mob/mob` doublés | `public/assets/sounds/`, `src/utils/soundManager.js` | Élevé | Élevé | S | P1 | En cours (`fix/sound-paths`) |
+| [DEBT-11](#debt-11) | Sons introuvables : dossiers `ui/ui` et `mob/mob` doublés | `public/assets/sounds/`, `src/utils/soundManager.js` | Élevé | Élevé | S | P1 | Résolu, sauf 3 monstres sans son (`fix/sound-paths`) |
 | [DEBT-12](#debt-12) | Code mort : `assets.js`, entrées audio inutilisées, ancien menu | `src/constants/assets.js`, `gameData.jsx`, `MenuDrawer_old.jsx` | Faible | Moyen | S | P3 | Figé |
 | [DEBT-13](#debt-13) | `App.jsx` monolithique | `src/App.jsx` (1 492 lignes) | Élevé | Élevé | XL | P1 | Identifié |
 | [DEBT-14](#debt-14) | Couverture de tests insuffisante | `App.jsx`, `SkillCard.jsx`, `soundManager.js` | Critique | Élevé | XL | P1 | En cours |
-| [DEBT-15](#debt-15) | CI limitée à install, lint et build | `.github/workflows/ci.yml` | Critique | Élevé | L | P1 | En cours (`ci/quality-gates`) |
+| [DEBT-15](#debt-15) | CI limitée à install, lint et build | `.github/workflows/ci.yml` | Critique | Élevé | L | P1 | Résolu (`ci/quality-gates`) |
 | [DEBT-16](#debt-16) | Horloge, hasard et I/O non injectés | `App.jsx`, `utils/*` | Élevé | Élevé | XL | P1 | Identifié |
 | [DEBT-17](#debt-17) | 1 302 lignes de styles embarqués | `src/components/ui/GlobalStyles.jsx` | Moyen | Élevé | XL | P2 | Identifié |
 | [DEBT-18](#debt-18) | Catalogue de contenus et d'assets en dur | `src/constants/gameData.jsx` | Moyen | Moyen | XL | P2 | Identifié |
 | [DEBT-19](#debt-19) | Timers, voix et sons sans cycle de vie commun | `App.jsx`, `SkillCard.jsx` | Élevé | Moyen | XL | P1 | Identifié |
 | [DEBT-20](#debt-20) | Erreurs audio avalées par `.catch(() => {})` | `soundManager.js`, `SkillCard.jsx` (10 appels) | Moyen | Moyen | M | P2 | Identifié |
-| [DEBT-21](#debt-21) | Packaging Electron sans runbook, workflow `.exe` jamais exécuté | `electron/main.cjs`, `package.json` (`build`), `build-exe.yml` | Moyen | Faible | M | P2 | En cours (`docs/handover`) |
-| [DEBT-22](#debt-22) | Le bouton Bug n'affiche qu'un message | `src/components/modals/BugReportModal.jsx` | Moyen | Moyen | XL | P1 | En cours (`feature/bug-reporting`) |
+| [DEBT-21](#debt-21) | Packaging Electron sans runbook, workflow `.exe` jamais exécuté | `electron/main.cjs`, `package.json` (`build`), `build-exe.yml` | Moyen | Faible | M | P2 | En cours : runbook fait, workflow `.exe` à déplacer |
+| [DEBT-22](#debt-22) | Le bouton Bug n'affiche qu'un message | `src/components/modals/BugReportModal.jsx` | Moyen | Moyen | XL | P1 | Résolu (`feature/bug-reporting`) |
 | [DEBT-23](#debt-23) | 31 vulnérabilités `npm audit` (outillage de dev) | `package.json`, `package-lock.json` | Moyen | Moyen | L | P2 | Identifié |
 | [DEBT-24](#debt-24) | Double dossier `CodeWashGame/CodeWashGame` | racine du dépôt | Faible | Élevé | M | P2 | Accepté (pour l'instant) |
-| [DEBT-25](#debt-25) | Textes en dur dans les composants | `src/components/*`, `App.jsx` | Moyen | Élevé | XL | P1 | En cours (`feature/translation`) |
+| [DEBT-25](#debt-25) | Textes en dur dans les composants | `src/components/*`, `App.jsx` | Moyen | Élevé | XL | P1 | Résolu pour l'interface (`feature/translation`) |
 | [DEBT-26](#debt-26) | Branding et assets Minecraft en dur | `gameData.jsx`, `public/` | Moyen | Élevé | XL | P2 | Identifié |
-| [DEBT-27](#debt-27) | Assets très lourds, démarrage lent | `public/assets/` (242 Mo) | Élevé | Élevé | XL | P1 | En cours (`feature/performance`) |
+| [DEBT-27](#debt-27) | Assets très lourds, démarrage lent | `public/assets/` (242 Mo) | Élevé | Élevé | XL | P1 | Résolu, reste noté (`feature/performance`) |
 | [DEBT-28](#debt-28) | Version de Node non alignée | README, CI, `.nvmrc`, `package.json` | Faible | Moyen | M | P2 | Résolu (`1a4de0d`, PR #9) |
 | [DEBT-29](#debt-29) | Dépendances et données de compatibilité périmées | `package.json` | Faible | Moyen | M | P3 | Identifié |
 | [DEBT-30](#debt-30) | Dossier `coverage/` ni ignoré par Git ni par le lint | `.gitignore`, `eslint.config.js` | Faible | Élevé | S | P2 | Résolu (`bac3135`, `db8ba77`) |
@@ -298,7 +298,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Moyen. Une modification manuelle, une extension de navigateur ou un futur changement de format de sauvegarde suffit.
 - **Effort** : M.
 - **Priorité** : P1.
-- **Statut** : En cours (`fix/safe-storage`, commits `e1a0ae3` et `ad35023`).
+- **Statut** : Résolu (`fix/safe-storage`, commits `e1a0ae3` et `ad35023`, mergé sur `main` le 2026-11-29).
 - **Preuve** : `src/__tests__/persistence.characterization.test.jsx` › *sauvegardes corrompues* › « heroSkills_v23_p1 corrompu : pas de crash, mais la sauvegarde est écrasée ».
 - **Piste** : lecture via un module `storage` unique avec `safeParse(raw, fallback)`. En cas d'échec, copier la donnée brute sous une clé de secours (`…_corrupted_<date>`) avant toute écriture, et informer le joueur.
 
@@ -312,7 +312,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Moyen.
 - **Effort** : S.
 - **Priorité** : P1.
-- **Statut** : En cours (`fix/safe-storage`).
+- **Statut** : Résolu (`fix/safe-storage`, mergé sur `main` le 2026-11-29).
 - **Preuve** : `src/__tests__/persistence.characterization.test.jsx` › *sauvegardes corrompues* › « JSON corrompu : comportement actuel figé (parser fragile) » (snapshot `"SyntaxError"`).
 - **Piste** : même `safeParse` que DEBT-01, avec les valeurs par défaut actuelles comme repli. Le test changera d'attente : « l'app démarre avec les profils par défaut ».
 - **Remarque** : `src/App.jsx:50` lit `currentProfile_v1` avec `parseInt` sans vérification. Une valeur non numérique donnerait `NaN`, donc une clé `heroSkills_v23_pNaN`. Non testé pour l'instant.
@@ -327,7 +327,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé. Se produit à **chaque** nouveau profil.
 - **Effort** : S.
 - **Priorité** : P2.
-- **Statut** : En cours (`fix/safe-storage`).
+- **Statut** : Résolu (`fix/safe-storage`, mergé sur `main` le 2026-11-29).
 - **Preuve** : `src/__tests__/persistence.characterization.test.jsx` › « premier lancement : avertissements console (erreurs attrapées) ».
 - **Piste** : tester l'absence de sauvegarde avant de la parser. Même logique de lecture factorisée dans `loadSkills`, `loadTheme`, `loadStats` et `getProfileStats`, qui dupliquent aujourd'hui la lecture de la clé (*duplication*).
 
@@ -400,7 +400,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé. Se produit à chaque sélection du thème Spy.
 - **Effort** : S (une ligne).
 - **Priorité** : P1.
-- **Statut** : En cours (`fix/spy-theme-background`, commits `6717150` et `27f8738`).
+- **Statut** : Résolu (`fix/spy-theme-background`, commits `6717150` et `27f8738`, mergé sur `main` le 2026-11-29).
 - **Preuve** : test manuel (Menu → Thèmes → Spy), puis test « chaque thème utilise son propre fond ».
 - **Piste** : figer par un test, puis corriger le chemin. Cause profonde : chaque thème recopie à la main la même structure de chemins (voir DEBT-18). Un thème devrait être décrit par son seul identifiant, les chemins étant dérivés automatiquement (`assets/themes/<id>/background.png`…). C'est le cœur de la mission *Themes*.
 
@@ -458,7 +458,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé. Systématique.
 - **Effort** : S.
 - **Priorité** : P1.
-- **Statut** : En cours (`fix/sound-paths`, commit `39a22b5`) : 107 fichiers déplacés avec `git mv`, Memory branché sur `successful_hit.wav` et `fail.wav`. **Reste** : 3 monstres sans aucun son fourni (`creaking`, `warden`, `witch`), figés dans le test.
+- **Statut** : Résolu (`fix/sound-paths`, commit `39a22b5`, mergé sur `main` le 2026-11-29) : 107 fichiers déplacés avec `git mv`, Memory branché sur `successful_hit.wav` et `fail.wav`. **Reste** : 3 monstres sans aucun son fourni (`creaking`, `warden`, `witch`), figés dans le test.
 - **Preuve** : `src/__tests__/assets.test.js` › « chaque dossier de sons de monstre attendu par soundManager existe ».
 - **Piste** : produire ou choisir des sons pour les 3 monstres restants, puis vider la liste du test.
 
@@ -514,7 +514,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé.
 - **Effort** : L.
 - **Priorité** : P1.
-- **Statut** : En cours (`ci/quality-gates`) : lint sans avertissement, Prettier, tests avec seuils de couverture, rapport de couverture sur les PR, `npm audit --omit=dev --audit-level=high`, CodeQL. À faire ensuite : ajouter le check `analyze` (CodeQL) au ruleset de `main`.
+- **Statut** : Résolu (`ci/quality-gates`, mergé sur `main` le 2026-11-29) : lint sans avertissement, Prettier, tests avec seuils de couverture, rapport de couverture sur les PR, `npm audit --omit=dev --audit-level=high`, CodeQL. À faire ensuite : ajouter le check `analyze` (CodeQL) au ruleset de `main`.
 - **Piste** : voir le tableau « Quality gates » du README.
 
 ### DEBT-16
@@ -592,7 +592,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Faible.
 - **Effort** : M.
 - **Priorité** : P2.
-- **Statut** : En cours (`docs/handover`) : `docs/RUNBOOK.md` décrit la construction, la liste de vérification après build et les pannes connues. Reste : déplacer `build-exe.yml` dans `.github/workflows/` à la racine (en adaptant les chemins) pour construire le `.exe` en CI.
+- **Statut** : En cours (`docs/handover`, mergé sur `main` le 2026-11-29) : `docs/RUNBOOK.md` décrit la construction, la liste de vérification après build et les pannes connues. Reste : déplacer `build-exe.yml` dans `.github/workflows/` à la racine (en adaptant les chemins) pour construire le `.exe` en CI.
 - **Piste** : `RUNBOOK.md` avec la construction, la liste de vérification après build (démarrage, assets, sauvegarde, plein écran, micro) et les pannes connues.
 
 ### DEBT-22
@@ -605,7 +605,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Moyen.
 - **Effort** : XL.
 - **Priorité** : P1 (mission *Bug Reporting*).
-- **Statut** : En cours (`feature/bug-reporting`) : formulaire, captures d'écran, fichiers de jeu, journaux d'erreurs, contact configurable, serveur de réception testé. Guide : `docs/BUG_REPORTING.md`.
+- **Statut** : Résolu (`feature/bug-reporting`, mergé sur `main` le 2026-11-29) : formulaire, captures d'écran, fichiers de jeu, journaux d'erreurs, contact configurable, serveur de réception testé. Guide : `docs/BUG_REPORTING.md`.
 
 ### DEBT-23
 
@@ -643,7 +643,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé.
 - **Effort** : XL (2 jours).
 - **Priorité** : P1.
-- **Statut** : En cours (`feature/translation`). Guide : `docs/HOW_TO_ADD_A_LANGUAGE.md`, décisions : ADR 0003.
+- **Statut** : Résolu pour l'interface (`feature/translation`, mergé sur `main` le 2026-11-29). Guide : `docs/HOW_TO_ADD_A_LANGUAGE.md`, décisions : ADR 0003.
   - 288 textes dans `src/i18n/locales/en.json`, traduits en français (`fr.json`) ; langues découvertes automatiquement ;
   - bouton de langue dans le menu principal, choix mémorisé ;
   - textes retirés des constantes (succès, compétences, effets de bordure) : les fichiers de langue sont la seule source ;
@@ -673,7 +673,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 - **Risque** : Élevé.
 - **Effort** : XL (2 jours).
 - **Priorité** : P1 (mission *Performance*).
-- **Statut** : En cours (`feature/performance`). Mesures complètes dans `docs/PERFORMANCE.md`, décisions dans l'ADR 0002 :
+- **Statut** : Résolu (`feature/performance`, mergé sur `main` le 2026-11-29), avec le reste ci-dessous. Mesures complètes dans `docs/PERFORMANCE.md`, décisions dans l'ADR 0002 :
   - musique WAV → MP3 (191 → 18 Mo), GIF → WebP sans perte (35 → 21 Mo) : `dist/` passe de 243 à 56 Mo, décompression du `.exe` estimée de 4,9 à 2,0 s ;
   - écran de chargement avec pourcentage, visible en 34 ms au lieu de 396 ms d'écran vide ;
   - fenêtre Electron montrée au premier affichage, police livrée avec le jeu ;
@@ -784,6 +784,7 @@ Performance (DEBT-27). Chaque mission met à jour les ADR et documente sa foncti
 | 2026-11-29 | **Fusion des deux registres** dans ce fichier : numérotation `DEBT-xx` conservée, DEBT-13 à DEBT-32 ajoutés, statuts mis à jour selon les PR en attente. |
 | 2026-11-29 | Mission Performance (`feature/performance`) : DEBT-27 en cours, DEBT-33 ajoutée. Cliquet Prettier : 7 fichiers formatés en le modifiant (29 → 20, voir DEBT-10). |
 | 2026-11-29 | Mission Translation (`feature/translation`) : DEBT-25 en cours, DEBT-34 ajoutée. Cliquet Prettier : 10 fichiers de plus (20 → 10). |
+| 2026-11-29 | Toutes les branches mergées sur `main` (CI verte) et reportées sur le dépôt Epitech : DEBT-01, 02, 03, 08, 11, 15, 22, 25, 27 passent à `Résolu`. Restent en cours : DEBT-14 (couverture 63 %, objectif 80 %) et DEBT-21 (workflow `.exe`). |
 
 ---
 
