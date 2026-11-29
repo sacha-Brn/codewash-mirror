@@ -1,4 +1,23 @@
 import { ACHIEVEMENTS } from '../constants/achievements';
+import { DEFAULT_LANGUAGE, createTranslator } from '../i18n/i18n';
+
+// Textes anglais par défaut, quand aucune fonction de traduction n'est fournie.
+const englishText = createTranslator(DEFAULT_LANGUAGE);
+
+/** Nom d'un succès dans la langue de `t` (clé achievements.<id>.name). */
+export const getAchievementName = (achievementId, t = englishText) =>
+  t(`achievements.${achievementId}.name`);
+
+/** Description d'un succès dans la langue de `t`. */
+export const getAchievementDescription = (achievementId, t = englishText) =>
+  t(`achievements.${achievementId}.description`);
+
+/** Nom du palier `tierIndex` (0 = premier) d'un succès à paliers. */
+export const getTierDisplayName = (achievementId, tierIndex, t = englishText) =>
+  t(`achievements.${achievementId}.tiers.${tierIndex}`);
+
+/** Rang générique d'un palier : Bronze, Argent… (0 = Bronze). */
+export const getTierRankName = (tierIndex, t = englishText) => t(`achievementTiers.${tierIndex}`);
 
 /**
  * Achievement Utilities
@@ -199,19 +218,20 @@ export const recordLoginDate = (loginDates) => {
  * @param {string} achievementId - The achievement ID
  * @param {object} stats - Current player stats
  * @param {object} skills - Current player skills
+ * @param {function} [t] - Translation function (English by default)
  * @returns {string} - Display name
  */
-export const getAchievementDisplayName = (achievementId, stats, skills) => {
+export const getAchievementDisplayName = (achievementId, stats, skills, t = englishText) => {
   const achievement = ACHIEVEMENTS[achievementId];
   if (!achievement) return '';
 
   if (achievement.isTiered) {
     const tierIndex = getCurrentTier(achievementId, stats, skills);
     if (tierIndex >= 0) {
-      return achievement.tiers[tierIndex].tierName;
+      return getTierDisplayName(achievementId, tierIndex, t);
     }
-    return achievement.name; // Not yet at tier 1
+    return getAchievementName(achievementId, t); // Not yet at tier 1
   }
 
-  return achievement.name;
+  return getAchievementName(achievementId, t);
 };

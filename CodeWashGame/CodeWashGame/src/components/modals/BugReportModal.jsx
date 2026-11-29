@@ -5,6 +5,8 @@ import { buildReport, validateReportInput } from '../../bugReport/buildReport';
 import { readAttachments, validateAttachments } from '../../bugReport/attachments';
 import { sendReport } from '../../bugReport/sendReport';
 import { appLogCollector } from '../../bugReport/logCollector';
+import { useTranslation } from '../../i18n/useTranslation';
+import { splitAround } from '../../i18n/i18n';
 
 // Services réels ; les tests en passent des versions simulées via la prop `services`.
 const defaultServices = {
@@ -15,13 +17,8 @@ const defaultServices = {
   send: (report, config) => sendReport(report, config),
 };
 
-const ERROR_MESSAGES = {
-  'description-too-short': 'Please describe the bug in at least 10 characters.',
-  'too-many-files': 'You can attach up to 5 screenshots.',
-  'not-an-image': 'Only image files can be attached.',
-  'file-too-large': 'Each screenshot must be smaller than 5 MB.',
-  'send-failed': 'The report could not be prepared. Please try again.',
-};
+// Codes d'erreur -> clés de traduction (bugReport.errors.<code> dans src/i18n/locales/*.json).
+const errorKey = (code) => `bugReport.errors.${code}`;
 
 const EMPTY_FORM = {
   description: '',
@@ -35,6 +32,7 @@ const fieldClass =
   'w-full bg-stone-800 border-2 border-stone-600 rounded-lg px-3 py-2 text-lg text-stone-200 focus:outline-none focus:border-amber-500';
 
 const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
+  const { t } = useTranslation();
   const [form, setForm] = useState(EMPTY_FORM);
   const [files, setFiles] = useState([]);
   const [config, setConfig] = useState(null);
@@ -100,7 +98,7 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
         <button
           type="button"
           onClick={handleClose}
-          aria-label="Close"
+          aria-label={t('common.close')}
           className="absolute top-3 right-3 text-stone-400 hover:text-white"
         >
           <X size={24} />
@@ -112,24 +110,22 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
             id="bug-report-title"
             className="text-3xl font-bold text-slate-300 uppercase tracking-wider"
           >
-            Report a bug
+            {t('bugReport.title')}
           </h2>
         </div>
 
         {status === 'done' ? (
           <div className="text-center text-xl text-stone-300 space-y-3">
             {result.method === 'endpoint' ? (
-              <p>Thank you! Your report has been sent.</p>
+              <p>{t('bugReport.sent')}</p>
             ) : (
               <>
                 <p>
-                  Your report was saved as <strong>{result.fileName}</strong>.
+                  {splitAround(t, 'bugReport.savedAs', 'file')[0]}
+                  <strong>{result.fileName}</strong>
+                  {splitAround(t, 'bugReport.savedAs', 'file')[1]}
                 </p>
-                <p>
-                  {result.emailOpened
-                    ? 'An e-mail has been prepared: please attach this file to it.'
-                    : 'Please send this file to the person in charge of the game.'}
-                </p>
+                <p>{result.emailOpened ? t('bugReport.attachToEmail') : t('bugReport.sendFile')}</p>
               </>
             )}
             <button
@@ -137,18 +133,20 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
               onClick={handleClose}
               className="mt-2 px-6 py-2 bg-amber-600 hover:bg-amber-500 text-white rounded-lg text-xl"
             >
-              Close
+              {t('common.close')}
             </button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-3 text-stone-300 text-lg">
             {config?.contactEmail && (
               <p className="text-stone-400">
-                Reports are sent to <strong>{config.contactEmail}</strong>.
+                {splitAround(t, 'bugReport.sentTo', 'email')[0]}
+                <strong>{config.contactEmail}</strong>
+                {splitAround(t, 'bugReport.sentTo', 'email')[1]}
               </p>
             )}
             <label className="block">
-              What happened? *
+              {t('bugReport.description')}
               <textarea
                 className={fieldClass}
                 rows={3}
@@ -157,7 +155,7 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
               />
             </label>
             <label className="block">
-              Steps to reproduce
+              {t('bugReport.steps')}
               <textarea
                 className={fieldClass}
                 rows={2}
@@ -166,7 +164,7 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
               />
             </label>
             <label className="block">
-              Your e-mail (optional, to get an answer)
+              {t('bugReport.email')}
               <input
                 type="email"
                 className={fieldClass}
@@ -175,7 +173,7 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
               />
             </label>
             <label className="block">
-              Screenshots (up to 5 images)
+              {t('bugReport.screenshots')}
               <input
                 type="file"
                 accept="image/*"
@@ -190,16 +188,16 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
                 checked={form.includeGameData}
                 onChange={update('includeGameData')}
               />
-              Include my game files (saves and settings)
+              {t('bugReport.includeGameData')}
             </label>
             <label className="flex items-center gap-2">
               <input type="checkbox" checked={form.includeLogs} onChange={update('includeLogs')} />
-              Include error logs
+              {t('bugReport.includeLogs')}
             </label>
 
             {error && (
               <p role="alert" className="text-red-400">
-                {ERROR_MESSAGES[error]}
+                {t(errorKey(error))}
               </p>
             )}
 
@@ -208,7 +206,7 @@ const BugReportModal = ({ isOpen, onClose, services = defaultServices }) => {
               disabled={status === 'sending'}
               className="w-full py-3 bg-amber-600 hover:bg-amber-500 disabled:opacity-50 text-white rounded-lg text-2xl uppercase tracking-wider"
             >
-              {status === 'sending' ? 'Sending…' : 'Send report'}
+              {status === 'sending' ? t('bugReport.sending') : t('bugReport.send')}
             </button>
           </form>
         )}

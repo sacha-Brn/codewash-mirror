@@ -61,6 +61,18 @@ export function createTranslator(code, languages = LANGUAGES) {
   };
 }
 
+const MARK = '\u0000';
+
+/**
+ * Coupe une phrase traduite autour du paramètre `name`, pour pouvoir le mettre en valeur
+ * (gras, couleur) sans couper la phrase en morceaux dans les fichiers de langue.
+ * `splitAround(t, 'reset.typeToConfirm', 'word')` -> ['Type ', ' to confirm:'].
+ */
+export function splitAround(t, key, name, params = {}) {
+  const [before, after = ''] = t(key, { ...params, [name]: MARK }).split(MARK);
+  return [before, after];
+}
+
 /** Langue au démarrage : celle choisie par le joueur, sinon celle du système, sinon l'anglais. */
 export function detectLanguage({ stored, preferred = [] } = {}, languages = LANGUAGES) {
   if (stored && languages[stored]) return stored;

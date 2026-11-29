@@ -14,12 +14,23 @@ import {
   DIFFICULTY_IMAGES,
   DIFFICULTY_CONTENT,
   HOMOPHONES,
+  THEME_CONFIG,
 } from '../../constants/gameData';
+import { useTranslation } from '../../i18n/useTranslation';
 import { playClick, getSfxVolume } from '../../utils/soundManager';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 import { AURA_ADJECTIVES } from '../../utils/mobDisplayUtils';
 
 const PRESTIGE_LEVEL_THRESHOLD = 20;
+
+// États du micro envoyés par App.jsx dans `spokenText`. Ce sont des codes internes, comparés dans
+// le code : ils restent en anglais et ne sont traduits qu'à l'affichage.
+const MIC_STATUS_KEYS = {
+  'Listening...': 'battle.listening',
+  'Mic Off': 'battle.micOff',
+  'Mic permission denied': 'battle.micDenied',
+  'Mic not available': 'battle.micUnavailable',
+};
 
 // Voice recognition constants
 const MIN_SPOKEN_TEXT_LENGTH = 2;
@@ -95,6 +106,7 @@ const SkillCard = ({
   borderColor,
   bossHealing,
 }) => {
+  const { t } = useTranslation();
   const [mathInput, setMathInput] = useState('');
   const [isHit, setIsHit] = useState(false);
   const [isWrong, setIsWrong] = useState(false);
@@ -210,7 +222,14 @@ const SkillCard = ({
   }
 
   const skillThemeConfig = themeData.skills[config.id] || {};
-  const skillName = skillThemeConfig.name || config.name;
+  const themeId = Object.keys(THEME_CONFIG).find((id) => THEME_CONFIG[id] === themeData);
+  const skillName = themeId
+    ? t(`themes.${themeId}.skills.${config.id}`)
+    : skillThemeConfig.name || t(`skills.${config.id}.name`);
+  const fantasyName = t(`skills.${config.id}.fantasyName`);
+  const taskDescription = t(`skills.${config.id}.taskDescription`);
+  const actionName = t(`skills.${config.id}.actionName`);
+  const spokenDisplay = (text) => (MIC_STATUS_KEYS[text] ? t(MIC_STATUS_KEYS[text]) : text);
 
   // Determine valid mob source and display name based on skill type
   let mobSrc;
@@ -550,7 +569,7 @@ const SkillCard = ({
         {!isBattling && (
           <div className="absolute top-2 left-2 bg-black/50 px-2 py-1 rounded text-white border border-white/20 z-20">
             <div className="text-xs text-gray-400 uppercase">{skillName}</div>
-            <div className="text-lg leading-none">{config.fantasyName}</div>
+            <div className="text-lg leading-none">{fantasyName}</div>
           </div>
         )}
         {!isBattling && (
@@ -558,7 +577,7 @@ const SkillCard = ({
             <div
               className={`bg-black/60 px-3 py-1 rounded border border-white/20 text-3xl font-bold ${levelTextColor}`}
             >
-              Lvl {data.level}
+              {t('common.level', { level: data.level })}
             </div>
           </div>
         )}
@@ -612,7 +631,7 @@ const SkillCard = ({
       {(!isBattling || config.id !== 'memory') && (
         <div className="bg-[#1a1a1a] p-2 border-t-4 border-b-4 border-black relative">
           <div className="flex justify-between text-gray-400 text-xs mb-1 uppercase">
-            <span>HP</span>
+            <span>{t('battle.hp')}</span>
             <span>{hpPercent}%</span>
           </div>
           <div className="w-full h-6 bg-[#333] rounded-full overflow-hidden border-2 border-[#555] relative">
@@ -666,12 +685,12 @@ const SkillCard = ({
                   <div className="w-full flex flex-col items-center gap-1">
                     {/* Round counter */}
                     <div className="text-white text-lg font-bold py-1">
-                      Round: {completedRounds}{' '}
+                      {t('battle.round', { count: completedRounds })}{' '}
                       {isShowingSequence && (
-                        <span className="text-yellow-400 animate-pulse">Watch!</span>
+                        <span className="text-yellow-400 animate-pulse">{t('battle.watch')}</span>
                       )}
                       {!isShowingSequence && simonGameActive && (
-                        <span className="text-green-400">Your turn!</span>
+                        <span className="text-green-400">{t('battle.yourTurn')}</span>
                       )}
                     </div>
                     {/* Dynamic axolotl formation based on difficulty */}
@@ -706,13 +725,13 @@ const SkillCard = ({
                     {!simonGameActive && completedRounds > 0 && (
                       <div className="flex flex-col items-center gap-3">
                         <div className="text-red-400 text-lg font-bold animate-pulse">
-                          Game Over! Rounds: {completedRounds}
+                          {t('battle.gameOver', { count: completedRounds })}
                         </div>
                         <button
                           onClick={startSimonGame}
                           className="bg-blue-600 hover:bg-blue-500 text-white text-xl font-bold py-3 px-6 rounded shadow-[0_4px_0_#1e40af] active:shadow-none active:translate-y-[4px] transition-all"
                         >
-                          Retry
+                          {t('battle.retry')}
                         </button>
                       </div>
                     )}
@@ -763,7 +782,7 @@ const SkillCard = ({
                         <div
                           className={`absolute bottom-1 text-xs ${isReadingWrong ? 'text-red-400' : 'text-gray-400'}`}
                         >
-                          {spokenText || (isListening ? 'Listening...' : 'Mic Off')}
+                          {spokenDisplay(spokenText || (isListening ? 'Listening...' : 'Mic Off'))}
                         </div>
                       )}
                     </div>
@@ -885,7 +904,7 @@ const SkillCard = ({
                           <>
                             <Mic className="inline text-gray-500" />
                             <span className="text-xs uppercase font-bold text-stone-400">
-                              Tap to Speak
+                              {t('battle.tapToSpeak')}
                             </span>
                           </>
                         )}
@@ -896,7 +915,7 @@ const SkillCard = ({
                         onClick={() => setShowParentalModal(true)}
                         className="w-full bg-green-600 hover:bg-green-500 text-white text-3xl font-bold py-4 rounded shadow-[0_4px_0_#166534] active:shadow-none active:translate-y-[4px] transition-all"
                       >
-                        Complete!
+                        {t('battle.complete')}
                       </button>
                     )}
                     {config.challengeType !== 'cleaning' &&
@@ -906,7 +925,7 @@ const SkillCard = ({
                           onClick={() => onMathSubmit(challenge?.answer)}
                           className="mt-auto text-xs text-gray-500 underline hover:text-white self-center"
                         >
-                          Skip / Manual Success
+                          {t('battle.skip')}
                         </button>
                       )}
                   </>
@@ -920,7 +939,7 @@ const SkillCard = ({
               return (
                 <div className="mt-2 bg-[#1a1a1a] p-2 rounded border border-[#333]">
                   <div className="flex justify-between text-gray-400 text-xs mb-1 uppercase">
-                    <span>XP</span>
+                    <span>{t('battle.xp')}</span>
                     <span>
                       {data.xp} / {xpToLevel}
                     </span>
@@ -937,13 +956,13 @@ const SkillCard = ({
           </div>
         ) : (
           <div className="flex-1 flex flex-col items-center justify-center">
-            <p className="text-gray-400 text-center mb-4 px-2">{config.taskDescription}</p>
+            <p className="text-gray-400 text-center mb-4 px-2">{taskDescription}</p>
             <button
               onClick={onStartBattle}
               style={buttonStyle}
               className={`w-full text-white text-3xl font-bold py-6 rounded-lg active:shadow-none active:translate-y-[6px] transition-all border-2 uppercase tracking-wider`}
             >
-              {config.actionName}
+              {actionName}
             </button>
           </div>
         )}
@@ -1003,7 +1022,7 @@ const SkillCard = ({
                             '2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000',
                         }}
                       >
-                        ⚔ BATTLE ⚔
+                        {t('battle.banner')}
                       </div>
                       {/* Decorative rivets */}
                       <div className="absolute top-1 left-2 w-2 h-2 bg-amber-900 rounded-full border border-amber-950"></div>
@@ -1015,7 +1034,7 @@ const SkillCard = ({
                       {/* Enemy Name */}
                       <div className="bg-amber-900/20 border-2 border-amber-900/40 rounded p-1.5">
                         <div className="text-[8px] text-amber-900 uppercase font-bold tracking-wide">
-                          Target
+                          {t('battle.target')}
                         </div>
                         <div className="text-stone-900 font-black text-sm leading-tight">
                           {displayMobNameWithAura}
@@ -1025,13 +1044,17 @@ const SkillCard = ({
                       {/* Skill and Level in a row */}
                       <div className="flex gap-1.5">
                         <div className="flex-1 bg-amber-900/20 border-2 border-amber-900/40 rounded p-1.5">
-                          <div className="text-[8px] text-amber-900 uppercase font-bold">Skill</div>
+                          <div className="text-[8px] text-amber-900 uppercase font-bold">
+                            {t('battle.skill')}
+                          </div>
                           <div className="text-stone-900 font-bold text-xs leading-tight">
                             {skillName}
                           </div>
                         </div>
                         <div className="flex-1 bg-amber-900/20 border-2 border-amber-900/40 rounded p-1.5">
-                          <div className="text-[8px] text-amber-900 uppercase font-bold">Level</div>
+                          <div className="text-[8px] text-amber-900 uppercase font-bold">
+                            {t('battle.level')}
+                          </div>
                           <div
                             className={`font-black text-base leading-tight ${levelTextColor}`}
                             style={{
@@ -1047,10 +1070,10 @@ const SkillCard = ({
                       {/* Quest/Task */}
                       <div className="bg-amber-900/20 border-2 border-amber-900/40 rounded p-1.5">
                         <div className="text-[8px] text-amber-900 uppercase font-bold mb-0.5">
-                          Quest
+                          {t('battle.quest')}
                         </div>
                         <div className="text-stone-800 text-[10px] leading-snug italic font-medium">
-                          {config.taskDescription}
+                          {taskDescription}
                         </div>
                       </div>
                     </div>
@@ -1058,7 +1081,7 @@ const SkillCard = ({
                     {/* Bottom stamp/seal effect */}
                     <div className="bg-gradient-to-t from-amber-900 to-amber-800 p-1 border-t-4 border-amber-950">
                       <div className="text-center text-yellow-200 text-[8px] font-bold uppercase tracking-widest">
-                        {config.fantasyName}
+                        {fantasyName}
                       </div>
                     </div>
                   </div>

@@ -2,13 +2,17 @@ import React from 'react';
 import { Lock } from 'lucide-react';
 import SafeImage from '../ui/SafeImage';
 import { BADGE_TIERS, BASE_ASSETS, SKILL_DATA } from '../../constants/gameData';
-import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achievements';
+import { ACHIEVEMENTS, TIER_COLORS } from '../../constants/achievements';
+import { useTranslation } from '../../i18n/useTranslation';
 import {
   isAchievementUnlocked,
   getCurrentTier,
   getNextTier,
   getTierProgress,
   getAchievementDisplayName,
+  getAchievementName,
+  getAchievementDescription,
+  getTierRankName,
 } from '../../utils/achievementUtils';
 import { calculateXPToLevel } from '../../utils/gameUtils';
 
@@ -17,6 +21,7 @@ const ACHIEVEMENT_GRID_COLUMNS = 6;
 const TOOLTIP_POSITION_THRESHOLD = 4; // Columns >= this show tooltip on left
 
 const MenuDrawer = ({ isOpen, skills, stats }) => {
+  const { t } = useTranslation();
   const totalLevels = Object.values(skills).reduce((acc, s) => acc + s.level, 0);
 
   // Calculate total badges earned
@@ -44,17 +49,17 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
         {/* Header */}
         <div className="shrink-0 border-b-4 border-stone-600 pb-4 mb-4">
           <h2 className="text-5xl text-yellow-400 font-bold uppercase tracking-widest mb-2 drop-shadow-md">
-            Achievements
+            {t('menu.title')}
           </h2>
           <div className="flex gap-6 text-stone-400 text-2xl">
             <p>
-              Total Level: <span className="text-white font-bold">{totalLevels}</span>
+              {t('menu.totalLevel')} <span className="text-white font-bold">{totalLevels}</span>
             </p>
             <p>
-              Badges: <span className="text-yellow-400 font-bold">{totalBadges}</span>
+              {t('menu.badges')} <span className="text-yellow-400 font-bold">{totalBadges}</span>
             </p>
             <p>
-              Achievements:{' '}
+              {t('menu.achievements')}{' '}
               <span className="text-green-400 font-bold">
                 {unlockedAchievements}/{totalAchievements}
               </span>
@@ -89,10 +94,10 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                     <div className="flex-1 min-w-0">
                       <div className="flex justify-between items-center mb-1">
                         <h3 className="text-2xl font-bold text-white tracking-wide truncate">
-                          {key.toUpperCase()}
+                          {t(`skills.${key}.name`).toUpperCase()}
                         </h3>
                         <span className="text-stone-400 text-xl font-bold ml-2 shrink-0">
-                          Lvl {userSkill.level}
+                          {t('common.level', { level: userSkill.level })}
                         </span>
                       </div>
                       <div className="w-full h-3 bg-stone-900 rounded-full border border-stone-600 relative overflow-hidden">
@@ -112,7 +117,10 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                         <div
                           key={tier.level}
                           className="group relative"
-                          title={`${tier.title} - Level ${tier.level}`}
+                          title={t('menu.badgeTitle', {
+                            badge: t(`badgeTiers.${tier.title}`),
+                            level: tier.level,
+                          })}
                         >
                           <div
                             className={`w-11 h-11 border-2 rounded-lg flex items-center justify-center transition-all duration-300 ${
@@ -132,7 +140,10 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                           </div>
                           {/* Tooltip */}
                           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/90 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                            {tier.title} (Lvl {tier.level})
+                            {t('menu.badgeLabel', {
+                              badge: t(`badgeTiers.${tier.title}`),
+                              level: tier.level,
+                            })}
                           </div>
                         </div>
                       );
@@ -140,7 +151,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
 
                     {/* LEGENDARY Badge(s) */}
                     {legendaryCount > 0 && (
-                      <div className="group relative" title="LEGENDARY!">
+                      <div className="group relative" title={t('menu.legendary')}>
                         <div className="w-11 h-11 border-2 rounded-lg flex items-center justify-center border-yellow-500 bg-gradient-to-br from-yellow-900 to-stone-800 shadow-lg relative hover:scale-110 transition-all duration-300">
                           <SafeImage
                             src={BASE_ASSETS.badges.Legendary}
@@ -153,7 +164,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                           )}
                         </div>
                         <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/90 text-white text-xs rounded whitespace-nowrap opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none z-10">
-                          LEGENDARY! (Lvl 180+)
+                          {t('menu.legendaryLabel')}
                         </div>
                       </div>
                     )}
@@ -166,7 +177,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
           {/* Special Achievements Section */}
           <div className="mt-8">
             <h3 className="text-3xl text-yellow-400 font-bold uppercase tracking-widest mb-4 border-b-2 border-stone-600 pb-2">
-              Special Achievements
+              {t('menu.special')}
             </h3>
             <div className="grid grid-cols-6 gap-3">
               {Object.values(ACHIEVEMENTS).map((achievement, index) => {
@@ -178,7 +189,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                 let nextTier = null;
                 let progress = 0;
                 let tierProgress = 0;
-                let displayName = achievement.name;
+                let displayName = getAchievementName(achievement.id, t);
                 let tierColor = null;
 
                 if (achievement.isTiered) {
@@ -186,7 +197,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                   nextTier = getNextTier(achievement.id, stats, skills);
                   progress = achievement.getProgress(stats, skills);
                   tierProgress = getTierProgress(achievement.id, stats, skills);
-                  displayName = getAchievementDisplayName(achievement.id, stats, skills);
+                  displayName = getAchievementDisplayName(achievement.id, stats, skills, t);
 
                   if (unlocked && currentTierIndex >= 0) {
                     tierColor = TIER_COLORS[currentTierIndex + 1];
@@ -256,7 +267,9 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                           >
                             {displayName}
                           </h4>
-                          <p className="text-xs text-slate-400 mt-0.5">{achievement.description}</p>
+                          <p className="text-xs text-slate-400 mt-0.5">
+                            {getAchievementDescription(achievement.id, t)}
+                          </p>
                         </div>
                       </div>
 
@@ -264,8 +277,8 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                       {achievement.isTiered && (
                         <div className="mb-2">
                           <div className="flex justify-between text-xs text-slate-400 mb-1">
-                            <span>Progress: {progress}</span>
-                            {nextTier && <span>Next: {nextTier.level}</span>}
+                            <span>{t('menu.progress', { value: progress })}</span>
+                            {nextTier && <span>{t('menu.next', { value: nextTier.level })}</span>}
                           </div>
                           {nextTier && (
                             <>
@@ -279,12 +292,14 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                                 ></div>
                               </div>
                               <p className="text-xs text-slate-500 mt-1">
-                                Next: {TIER_NAMES[currentTierIndex + 1]}
+                                {t('menu.next', {
+                                  value: getTierRankName(currentTierIndex + 1, t),
+                                })}
                               </p>
                             </>
                           )}
                           {!nextTier && unlocked && (
-                            <p className="text-xs text-green-400 font-bold">MAX TIER REACHED!</p>
+                            <p className="text-xs text-green-400 font-bold">{t('menu.maxTier')}</p>
                           )}
                         </div>
                       )}
@@ -293,7 +308,7 @@ const MenuDrawer = ({ isOpen, skills, stats }) => {
                       <div
                         className={`text-xs px-2 py-1 rounded ${unlocked ? 'bg-green-900/30 text-green-400' : 'bg-red-900/30 text-red-400'}`}
                       >
-                        {unlocked ? '✓ Unlocked' : '🔒 Locked'}
+                        {unlocked ? t('menu.unlocked') : t('menu.locked')}
                       </div>
                     </div>
                   </div>

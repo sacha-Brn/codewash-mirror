@@ -1,6 +1,12 @@
 import React from 'react';
 import { Trophy } from 'lucide-react';
-import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achievements';
+import { ACHIEVEMENTS, TIER_COLORS } from '../../constants/achievements';
+import {
+  getAchievementName,
+  getTierDisplayName,
+  getTierRankName,
+} from '../../utils/achievementUtils';
+import { useTranslation } from '../../i18n/useTranslation';
 
 /**
  * AchievementToast Component
@@ -8,19 +14,19 @@ import { ACHIEVEMENTS, TIER_COLORS, TIER_NAMES } from '../../constants/achieveme
  */
 const AchievementToast = ({ achievementId, tierIndex = null }) => {
   const achievement = ACHIEVEMENTS[achievementId];
+  const { t } = useTranslation();
 
   if (!achievement) return null;
 
   // Determine display values
-  let displayName = achievement.name;
+  let displayName = getAchievementName(achievementId, t);
   let tierColor = null;
   let tierName = null;
 
   if (achievement.isTiered && tierIndex !== null && tierIndex >= 0) {
-    const tier = achievement.tiers[tierIndex];
-    displayName = tier.tierName;
+    displayName = getTierDisplayName(achievementId, tierIndex, t);
     tierColor = TIER_COLORS[tierIndex + 1];
-    tierName = TIER_NAMES[tierIndex];
+    tierName = getTierRankName(tierIndex, t);
   }
 
   const Icon = achievement.icon;
@@ -51,10 +57,14 @@ const AchievementToast = ({ achievementId, tierIndex = null }) => {
           {/* Text */}
           <div className="text-left">
             <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1 uppercase tracking-wide">
-              ACHIEVEMENT UNLOCKED!
+              {t('achievementToast.title')}
             </h2>
             <p className="text-white text-lg font-bold">{displayName}</p>
-            {tierName && <p className="text-stone-400 text-sm mt-1">{tierName} Tier</p>}
+            {tierName && (
+              <p className="text-stone-400 text-sm mt-1">
+                {t('achievementToast.tier', { tier: tierName })}
+              </p>
+            )}
           </div>
         </div>
 

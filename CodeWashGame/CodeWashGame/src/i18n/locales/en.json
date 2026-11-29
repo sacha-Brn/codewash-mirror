@@ -1,7 +1,448 @@
 {
-  "_meta": { "name": "English" },
+  "_meta": {
+    "name": "English"
+  },
   "language": {
     "button": "Language",
     "list": "Choose a language"
+  },
+  "settings": {
+    "title": "Settings",
+    "selectFile": "Select File",
+    "audio": "Audio Configuration",
+    "musicVolume": "Music Volume",
+    "sfxVolume": "SFX Volume",
+    "dangerZone": "Danger Zone",
+    "deleteProgress": "DELETE PROFILE PROGRESS"
+  },
+  "common": {
+    "cancel": "Cancel",
+    "submit": "Submit",
+    "level": "Lvl {level}",
+    "close": "Close"
+  },
+  "reset": {
+    "title": "Delete Progress?",
+    "question": "Are you sure you want to delete all progress for this profile?",
+    "irreversible": "This action is irreversible!",
+    "confirmWord": "DELETE",
+    "typeToConfirm": "Type {word} to confirm:",
+    "error": "Please type {word} to confirm.",
+    "confirm": "Delete"
+  },
+  "parental": {
+    "question": "What is this?",
+    "answer": "FLOPPY DISK",
+    "error": "Incorrect answer. Try again!"
+  },
+  "achievementTiers": [
+    "Bronze",
+    "Silver",
+    "Gold",
+    "Platinum",
+    "Emerald",
+    "Diamond",
+    "Legendary",
+    "Mythic"
+  ],
+  "achievements": {
+    "phantom_hunter": {
+      "name": "Ghost Buster",
+      "description": "Catch Phantoms",
+      "tiers": [
+        "Bronze Ghost Buster",
+        "Silver Ghost Buster",
+        "Gold Ghost Buster",
+        "Platinum Ghost Buster",
+        "Emerald Ghost Buster",
+        "Diamond Ghost Buster",
+        "Legendary Ghost Buster",
+        "Mythic Ghost Buster"
+      ]
+    },
+    "combined_levels": {
+      "name": "Power Overwhelming",
+      "description": "Reach high combined levels",
+      "tiers": [
+        "Bronze Power",
+        "Silver Power",
+        "Gold Power",
+        "Platinum Power",
+        "Emerald Power",
+        "Diamond Power",
+        "Legendary Power",
+        "Mythic Power"
+      ]
+    },
+    "skill_mastery": {
+      "name": "Jack of All Trades",
+      "description": "Level all skills evenly",
+      "tiers": [
+        "Bronze Apprentice",
+        "Silver Journeyman",
+        "Gold Adept",
+        "Platinum Expert",
+        "Emerald Master",
+        "Diamond Grandmaster",
+        "Legendary Sage",
+        "Mythic Transcendent"
+      ],
+      "progress": "{count}/6 skills at level {level}+"
+    },
+    "first_steps": {
+      "name": "First Steps",
+      "description": "Defeat your first enemy"
+    },
+    "level_up": {
+      "name": "Level Up!",
+      "description": "Reach Level 2 in any skill"
+    },
+    "fashion_forward": {
+      "name": "Fashion Forward",
+      "description": "Change your theme for the first time"
+    },
+    "framed": {
+      "name": "Framed!",
+      "description": "Change your border effect for the first time"
+    },
+    "ouch": {
+      "name": "Ouch!",
+      "description": "Die for the first time"
+    },
+    "dragon_slayer": {
+      "name": "Dragon Slayer",
+      "description": "Defeat your first boss"
+    },
+    "mini_menace": {
+      "name": "Mini Menace",
+      "description": "Defeat your first mini-boss"
+    },
+    "mini_master": {
+      "name": "Mini Master",
+      "description": "Defeat all mini-bosses at least once"
+    },
+    "world_ender": {
+      "name": "World Ender",
+      "description": "Defeat all bosses at least once"
+    },
+    "monster_manual": {
+      "name": "Monster Manual",
+      "description": "Defeat all regular mobs at least once"
+    },
+    "perfectionist": {
+      "name": "Perfectionist",
+      "description": "Complete a memory game without any mismatches"
+    },
+    "speed_demon": {
+      "name": "Speed Demon",
+      "description": "Complete 10 battles in a single session"
+    },
+    "dedicated": {
+      "name": "Dedicated",
+      "description": "Play on 3 different days"
+    },
+    "high_roller": {
+      "name": "High Roller",
+      "description": "Reach difficulty 7 on any skill"
+    },
+    "badge_collector": {
+      "name": "Badge Collector",
+      "description": "Earn your first badge (any tier)"
+    },
+    "full_set": {
+      "name": "Full Set",
+      "description": "Earn all 8 badge tiers on a single skill"
+    }
+  },
+  "achievementToast": {
+    "title": "ACHIEVEMENT UNLOCKED!",
+    "tier": "{tier} Tier"
+  },
+  "menu": {
+    "title": "Achievements",
+    "totalLevel": "Total Level:",
+    "badges": "Badges:",
+    "achievements": "Achievements:",
+    "badgeTitle": "{badge} - Level {level}",
+    "badgeLabel": "{badge} (Lvl {level})",
+    "legendary": "LEGENDARY!",
+    "legendaryLabel": "LEGENDARY! (Lvl 180+)",
+    "special": "Special Achievements",
+    "progress": "Progress: {value}",
+    "next": "Next: {value}",
+    "maxTier": "MAX TIER REACHED!",
+    "unlocked": "✓ Unlocked",
+    "locked": "🔒 Locked"
+  },
+  "badgeTiers": {
+    "Wood": "Wood",
+    "Stone": "Stone",
+    "Gold": "Gold",
+    "Iron": "Iron",
+    "Emerald": "Emerald",
+    "Diamond": "Diamond",
+    "Netherite": "Netherite",
+    "Obsidian": "Obsidian",
+    "Star": "Star"
+  },
+  "battle": {
+    "listening": "Listening...",
+    "micOff": "Mic Off",
+    "micDenied": "Mic permission denied",
+    "micUnavailable": "Mic not available",
+    "hp": "HP",
+    "round": "Round: {count}",
+    "watch": "Watch!",
+    "yourTurn": "Your turn!",
+    "gameOver": "Game Over! Rounds: {count}",
+    "retry": "Retry",
+    "tapToSpeak": "Tap to Speak",
+    "complete": "Complete!",
+    "skip": "Skip / Manual Success",
+    "xp": "XP",
+    "banner": "⚔ BATTLE ⚔",
+    "target": "Target",
+    "skill": "Skill",
+    "level": "Level",
+    "quest": "Quest"
+  },
+  "skills": {
+    "reading": {
+      "name": "Reading",
+      "fantasyName": "Enchanting Table",
+      "actionName": "Enchant!",
+      "taskDescription": "Speak the ancient words to channel enchantments and vanquish your foes!"
+    },
+    "math": {
+      "name": "Math",
+      "fantasyName": "Redstone",
+      "actionName": "Calculate!",
+      "taskDescription": "Power up your redstone circuits to activate traps and outsmart hostile mobs!"
+    },
+    "writing": {
+      "name": "Writing",
+      "fantasyName": "Crafting Table",
+      "actionName": "Craft!",
+      "taskDescription": "Spell out the recipe to forge legendary weapons and armor!"
+    },
+    "cleaning": {
+      "name": "Cleaning",
+      "fantasyName": "Chest Management",
+      "actionName": "Organize!",
+      "taskDescription": "Sort your loot and prepare your inventory for the adventures ahead!"
+    },
+    "memory": {
+      "name": "Memory",
+      "fantasyName": "Match n' Hatch",
+      "actionName": "Match!",
+      "taskDescription": "Find the matching pairs to hatch rare creatures for your farm!"
+    },
+    "patterns": {
+      "name": "Patterns",
+      "fantasyName": "Logic Building",
+      "actionName": "Solve!",
+      "taskDescription": "Decipher the sequence to unlock ancient mechanisms and hidden treasures!"
+    }
+  },
+  "themes": {
+    "minecraft": {
+      "name": "Minecraft",
+      "skills": {
+        "reading": "Reading",
+        "math": "Math",
+        "writing": "Writing",
+        "cleaning": "Cleaning",
+        "memory": "Memory",
+        "patterns": "Pattern Recognition"
+      }
+    },
+    "kpop": {
+      "name": "K-Pop Demon Hunters",
+      "skills": {
+        "reading": "Decryption",
+        "math": "Engineering",
+        "writing": "Hacking",
+        "cleaning": "Waste Mgmt",
+        "memory": "Droid Repair",
+        "patterns": "Navigation"
+      }
+    },
+    "pokemon": {
+      "name": "Pokemon",
+      "skills": {
+        "reading": "Spellcasting",
+        "math": "Alchemy",
+        "writing": "Scribing",
+        "cleaning": "Looting",
+        "memory": "Runes",
+        "patterns": "Rituals"
+      }
+    },
+    "spy": {
+      "name": "Spy",
+      "skills": {
+        "reading": "Intel Analysis",
+        "math": "Gadgetry",
+        "writing": "Forgery",
+        "cleaning": "Evidence",
+        "memory": "Identities",
+        "patterns": "Code Breaking"
+      }
+    }
+  },
+  "profile": {
+    "parent": "Parent",
+    "parentQuestion": "Parent?",
+    "level": "LV.",
+    "proficiency": "Skill Proficiency"
+  },
+  "phantom": {
+    "alt": "Phantom",
+    "bonus": "+1 Level!"
+  },
+  "borders": {
+    "solid": {
+      "name": "Default",
+      "description": "Eternal golden radiance"
+    },
+    "solid-picker": {
+      "name": "Default",
+      "description": "Customizable eternal glow"
+    },
+    "gradient": {
+      "name": "Copper",
+      "description": "Mesmerizing arcane rotation"
+    },
+    "sparkle": {
+      "name": "Cloudy",
+      "description": "Celestial stardust shimmer"
+    },
+    "electric": {
+      "name": "Lightning Rod",
+      "description": "Thunderous plasma surge"
+    },
+    "lifestream": {
+      "name": "Lifestream",
+      "description": "Flowing ethereal energy"
+    },
+    "frost": {
+      "name": "Frost",
+      "description": "Glacial crystal majesty"
+    },
+    "fire": {
+      "name": "Lava",
+      "description": "Infernal blazing fury"
+    },
+    "shadow": {
+      "name": "Nether Portal",
+      "description": "Abyssal void whispers"
+    },
+    "rainbow": {
+      "name": "Legendary!",
+      "description": "Prismatic legendary aura"
+    },
+    "livewire": {
+      "name": "Live Wire",
+      "description": "Volatile electric arcs"
+    },
+    "void": {
+      "name": "Cosmic Void",
+      "description": "Infinite starlit expanse"
+    },
+    "toxic": {
+      "name": "Toxin",
+      "description": "Caustic acid drip"
+    },
+    "holo": {
+      "name": "Hologram",
+      "description": "Digital reality glitch"
+    },
+    "crystal": {
+      "name": "Crystalline",
+      "description": "Prismatic shard array"
+    }
+  },
+  "cosmetics": {
+    "title": "Themes & Cosmetics",
+    "themes": "Theme Select",
+    "borders": "Border Effects",
+    "active": "ACTIVE",
+    "color": "Color",
+    "badgeRequired": "{badge} Badge Required",
+    "earnBadge": "Earn the {badge} badge to unlock this effect",
+    "locked": "✗ Locked"
+  },
+  "app": {
+    "exitFullscreen": "Exit fullscreen",
+    "enterFullscreen": "Enter fullscreen",
+    "logoAlt": "Game Logo",
+    "tagline": "Level Up!"
+  },
+  "trivia": {
+    "button": "Trivia",
+    "title": "Trivia",
+    "progress": "Question {index}/{total} · Score {score}",
+    "intro": {
+      "one": "Answer {count} general knowledge question. Choose a difficulty:",
+      "other": "Answer {count} general knowledge questions. Choose a difficulty:"
+    },
+    "difficultyLabel": "Difficulty",
+    "difficulty": {
+      "easy": "easy",
+      "medium": "medium",
+      "hard": "hard",
+      "any": "any"
+    },
+    "start": "Start",
+    "loading": "Loading questions…",
+    "retry": "Try again",
+    "next": "Next",
+    "seeScore": "See score",
+    "score": "Score: {score}/{total}",
+    "playAgain": "Play again",
+    "changeDifficulty": "Change difficulty",
+    "errors": {
+      "network": "Could not reach the trivia server. Check your internet connection.",
+      "rate-limit": "Too many requests. Please wait 5 seconds and try again.",
+      "no-results": "Not enough questions available. Try another difficulty.",
+      "generic": "The trivia server returned an error. Please try again."
+    }
+  },
+  "loot": {
+    "levelReached": "LEVEL {level} REACHED!",
+    "badgeAlt": "Badge",
+    "unlocked": "Unlocked",
+    "newRank": "New Rank!",
+    "phantomBonus": "Phantom Bonus!"
+  },
+  "death": {
+    "title": "YOU DIED",
+    "penalty": "Level -1",
+    "rest": "Take a moment to rest...",
+    "restored": "LEVEL RESTORED!",
+    "welcomeBack": "Welcome back, hero!"
+  },
+  "bugReport": {
+    "title": "Report a bug",
+    "sent": "Thank you! Your report has been sent.",
+    "savedAs": "Your report was saved as {file}.",
+    "attachToEmail": "An e-mail has been prepared: please attach this file to it.",
+    "sendFile": "Please send this file to the person in charge of the game.",
+    "sentTo": "Reports are sent to {email}.",
+    "description": "What happened? *",
+    "steps": "Steps to reproduce",
+    "email": "Your e-mail (optional, to get an answer)",
+    "screenshots": "Screenshots (up to 5 images)",
+    "includeGameData": "Include my game files (saves and settings)",
+    "includeLogs": "Include error logs",
+    "sending": "Sending…",
+    "send": "Send report",
+    "errors": {
+      "description-too-short": "Please describe the bug in at least 10 characters.",
+      "too-many-files": "You can attach up to 5 screenshots.",
+      "not-an-image": "Only image files can be attached.",
+      "file-too-large": "Each screenshot must be smaller than 5 MB.",
+      "send-failed": "The report could not be prepared. Please try again."
+    }
   }
 }

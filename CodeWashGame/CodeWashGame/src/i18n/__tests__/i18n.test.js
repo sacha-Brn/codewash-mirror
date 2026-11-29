@@ -9,6 +9,7 @@ import {
   languageList,
   lookup,
   pluralForm,
+  splitAround,
 } from '../i18n';
 
 const languages = buildLanguages({
@@ -123,5 +124,19 @@ describe('detectLanguage', () => {
   it('parle anglais par défaut', () => {
     expect(detectLanguage({}, languages)).toBe('en');
     expect(detectLanguage()).toBe(DEFAULT_LANGUAGE);
+  });
+});
+
+describe('splitAround', () => {
+  const t = createTranslator('fr', languages);
+
+  it('coupe la phrase autour du paramètre à mettre en valeur', () => {
+    expect(splitAround(t, 'menu.level', 'level')).toEqual(['Niveau ', '']);
+  });
+
+  it('garde les autres paramètres et renvoie la clé entière si le paramètre manque', () => {
+    const fake = (key, params) => `${params.a} [${params.b}] fin`;
+    expect(splitAround(fake, 'k', 'b', { a: 'début' })).toEqual(['début [', '] fin']);
+    expect(splitAround(t, 'menu.title', 'level')).toEqual(['Succès', '']);
   });
 });

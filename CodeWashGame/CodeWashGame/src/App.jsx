@@ -9,6 +9,7 @@ import ResetModal from './components/modals/ResetModal';
 import BugReportModal from './components/modals/BugReportModal';
 import TriviaGame from './components/trivia/TriviaGame';
 import LanguageMenu from './components/i18n/LanguageMenu';
+import { useTranslation } from './i18n/useTranslation';
 import SettingsDrawer from './components/drawers/SettingsDrawer';
 import CosmeticsDrawer from './components/drawers/CosmeticsDrawer';
 import MenuDrawer from './components/drawers/MenuDrawer';
@@ -80,6 +81,7 @@ const MIC_OFF_TEXT = 'Mic Off';
 const BOSS_HEALING_ANIMATION_DURATION = 600;
 
 const App = () => {
+  const { t } = useTranslation();
   const [currentProfile, setCurrentProfile] = useState(() =>
     localStorage.getItem('currentProfile_v1')
       ? parseInt(localStorage.getItem('currentProfile_v1'))
@@ -781,8 +783,8 @@ const App = () => {
                   // Show badge notification for defeating the boss
                   setLootBox({
                     level: lvl,
-                    skillName: skillConfig.fantasyName,
-                    item: 'New Rank!',
+                    skillId: skillConfig.id,
+                    itemKey: 'loot.newRank',
                     img: BASE_ASSETS.badges.Wood,
                   });
                   playNotification();
@@ -941,8 +943,8 @@ const App = () => {
     if (skillConfig) {
       setLootBox({
         level: skills[skillId].level + 1,
-        skillName: skillConfig.fantasyName,
-        item: 'Phantom Bonus!',
+        skillId: skillConfig.id,
+        itemKey: 'loot.phantomBonus',
         img: HOSTILE_MOBS['Phantom'],
       });
       playNotification();
@@ -1114,18 +1116,21 @@ const App = () => {
     };
 
     recognitionRef.current.onresult = (e) => {
-      const t = e.results[e.results.length - 1][0].transcript
+      const transcript = e.results[e.results.length - 1][0].transcript
         .toUpperCase()
         .replace(/[.,/#!$%^&*;:{}=\-_`~()]/g, '');
-      console.log('[Speech Recognition] Recognized text:', t);
-      setSpokenText(t);
+      console.log('[Speech Recognition] Recognized text:', transcript);
+      setSpokenText(transcript);
       // Use the ref to get the CURRENT challenge data
       const currentChallenge = challengeDataRef.current;
       if (currentChallenge && currentChallenge.type === 'reading') {
-        if (t === currentChallenge.answer || HOMOPHONES[currentChallenge.answer]?.includes(t)) {
+        if (
+          transcript === currentChallenge.answer ||
+          HOMOPHONES[currentChallenge.answer]?.includes(transcript)
+        ) {
           console.log('[Speech Recognition] Correct answer!');
           handleSuccessHit(targetId || battlingSkillId);
-        } else if (t && t.length >= MIN_SPOKEN_TEXT_LENGTH) {
+        } else if (transcript && transcript.length >= MIN_SPOKEN_TEXT_LENGTH) {
           // Wrong answer - trigger error feedback
           console.log('[Speech Recognition] Wrong answer');
           handleSuccessHit(targetId || battlingSkillId, 'WRONG');
@@ -1300,7 +1305,8 @@ const App = () => {
         <Sparkles size={48} className="text-purple-400" />
       </button>
       <LanguageMenu
-        style={{ top: '24px', left: 'calc(24px + 2 * (76px + 12px))' }}
+        // Sous le bouton des réglages : à droite des deux premiers boutons, il chevauchait le logo.
+        style={{ top: 'calc(24px + 76px + 12px)', left: '24px' }}
         onOpen={() => {
           setIsMenuOpen(false);
           setIsSettingsOpen(false);
@@ -1384,8 +1390,8 @@ const App = () => {
         onClick={toggleFullscreen}
         className="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
         style={{ top: '24px', right: 'calc(24px + 76px + 12px)' }}
-        aria-label={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
-        title={isFullscreen ? 'Exit fullscreen' : 'Enter fullscreen'}
+        aria-label={isFullscreen ? t('app.exitFullscreen') : t('app.enterFullscreen')}
+        title={isFullscreen ? t('app.exitFullscreen') : t('app.enterFullscreen')}
       >
         {isFullscreen ? <Minimize size={48} /> : <Maximize size={48} />}
       </button>
@@ -1423,7 +1429,7 @@ const App = () => {
           setIsTriviaOpen(true);
           playClick();
         }}
-        aria-label="Trivia"
+        aria-label={t('trivia.button')}
         className="absolute z-40 bg-stone-800/90 text-white p-3 rounded-lg border-2 border-stone-600 hover:bg-stone-700 transition-all shadow-lg"
         style={{ bottom: '112px', right: '24px' }}
       >
@@ -1466,7 +1472,7 @@ const App = () => {
           <SafeImage
             src={currentThemeData.assets.logo}
             fallbackSrc="https://placehold.co/800x300/333/FFD700?text=LOGO+PLACEHOLDER&font=monsterrat"
-            alt="Game Logo"
+            alt={t('app.logoAlt')}
             className="w-[480px] md:w-[720px] lg:w-[960px] object-contain drop-shadow-2xl"
           />
         </div>
@@ -1474,7 +1480,7 @@ const App = () => {
           className="text-9xl text-yellow-400 tracking-widest uppercase mt-[-20px] mb-[95px] z-20 relative drop-shadow-[4px_4px_0_#000]"
           style={{ textShadow: '6px 6px 0 #000' }}
         >
-          Level Up!
+          {t('app.tagline')}
         </h1>
 
         {/* Left Chevron - Parenthesis style with gradient fade */}
@@ -1629,16 +1635,24 @@ const App = () => {
               </div>
               <div className="text-left">
                 <h2 className="text-2xl text-yellow-400 font-bold leading-none mb-1">
-                  LEVEL {lootBox.level} REACHED!
+                  {t('loot.levelReached', { level: lootBox.level })}
                 </h2>
-                <p className="text-stone-300 text-sm">{lootBox.skillName}</p>
+                <p className="text-stone-300 text-sm">
+                  {t(`skills.${lootBox.skillId}.fantasyName`)}
+                </p>
               </div>
             </div>
             <div className="text-right pl-8 border-l-2 border-stone-600 flex items-center gap-4">
-              <SafeImage src={lootBox.img} alt="Badge" className="w-12 h-12 object-contain" />
+              <SafeImage
+                src={lootBox.img}
+                alt={t('loot.badgeAlt')}
+                className="w-12 h-12 object-contain"
+              />
               <div>
-                <p className="text-stone-400 text-xs uppercase tracking-wider">Unlocked</p>
-                <p className="text-2xl text-green-400 font-bold">{lootBox.item}</p>
+                <p className="text-stone-400 text-xs uppercase tracking-wider">
+                  {t('loot.unlocked')}
+                </p>
+                <p className="text-2xl text-green-400 font-bold">{t(lootBox.itemKey)}</p>
               </div>
             </div>
           </div>
@@ -1661,10 +1675,10 @@ const App = () => {
               className="text-8xl font-bold text-red-500 drop-shadow-[0_0_20px_rgba(255,0,0,0.8)]"
               style={{ textShadow: '4px 4px 0 #000, -2px -2px 0 #000' }}
             >
-              YOU DIED
+              {t('death.title')}
             </h1>
-            <p className="text-2xl text-red-300 mt-4">Level -1</p>
-            <p className="text-lg text-stone-400 mt-2">Take a moment to rest...</p>
+            <p className="text-2xl text-red-300 mt-4">{t('death.penalty')}</p>
+            <p className="text-lg text-stone-400 mt-2">{t('death.rest')}</p>
           </div>
         </div>
       )}
@@ -1677,9 +1691,9 @@ const App = () => {
               className="text-6xl font-bold text-green-400 drop-shadow-[0_0_20px_rgba(0,255,0,0.8)]"
               style={{ textShadow: '4px 4px 0 #000' }}
             >
-              LEVEL RESTORED!
+              {t('death.restored')}
             </h1>
-            <p className="text-2xl text-yellow-400 mt-4">Welcome back, hero!</p>
+            <p className="text-2xl text-yellow-400 mt-4">{t('death.welcomeBack')}</p>
           </div>
         </div>
       )}

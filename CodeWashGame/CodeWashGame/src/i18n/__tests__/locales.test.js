@@ -39,3 +39,36 @@ describe.each(Object.values(LANGUAGES))('langue $code ($name)', ({ messages }) =
     }
   });
 });
+
+describe('clés utilisées dans le code', () => {
+  // Toute clé écrite en dur dans un appel t('…') doit exister en anglais : une faute de frappe
+  // afficherait la clé au joueur. Pour les clés construites (t(`skills.${id}.name`)), on vérifie
+  // que la partie fixe existe.
+  const sources = import.meta.glob(['../../**/*.{js,jsx}', '!../../**/__tests__/**'], {
+    eager: true,
+    query: '?raw',
+    import: 'default',
+  });
+  const english = LANGUAGES[DEFAULT_LANGUAGE].messages;
+  const used = new Set();
+  const prefixes = new Set();
+  for (const code of Object.values(sources)) {
+    for (const [, key] of code.matchAll(/\bt\(\s*'([\w.-]+)'/g)) used.add(key);
+    for (const [, key] of code.matchAll(/\bt\(\s*`([\w.-]+)\.\$\{/g)) prefixes.add(key);
+  }
+
+  it('trouve bien des clés à vérifier', () => {
+    expect(used.size).toBeGreaterThan(50);
+    expect(prefixes.size).toBeGreaterThan(3);
+  });
+
+  it.each([...used].sort())('« %s » existe en anglais', (key) => {
+    const value = key.split('.').reduce((node, part) => node?.[part], english);
+    expect(value).toBeDefined();
+  });
+
+  it.each([...prefixes].sort())('le préfixe « %s » existe en anglais', (prefix) => {
+    const value = prefix.split('.').reduce((node, part) => node?.[part], english);
+    expect(value).toBeDefined();
+  });
+});
