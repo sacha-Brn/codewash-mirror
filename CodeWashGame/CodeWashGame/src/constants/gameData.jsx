@@ -1,9 +1,9 @@
 export const BASE_ASSETS = {
   skillIcons: {
-    Reading: 'assets/skills/reading_icon.gif',
+    Reading: 'assets/skills/reading_icon.webp',
     Math: 'assets/skills/math_icon.png',
     Writing: 'assets/skills/writing_icon.png',
-    Cleaning: 'assets/skills/cleaning_icon.gif',
+    Cleaning: 'assets/skills/cleaning_icon.webp',
     Memory: 'assets/skills/farm_icon.png',
     Patterns: 'assets/skills/pattern_icon.png',
   },
@@ -31,14 +31,14 @@ export const BASE_ASSETS = {
     faint: 'assets/sounds/faint.wav',
   },
   axolotls: {
-    Pink: 'assets/mobs/axolotl/axolotl_pink.gif',
-    Cyan: 'assets/mobs/axolotl/axolotl_cyan.gif',
-    Gold: 'assets/mobs/axolotl/axolotl_gold.gif',
-    Brown: 'assets/mobs/axolotl/axolotl_brown.gif',
-    Blue: 'assets/mobs/axolotl/axolotl_blue.gif',
-    Red: 'assets/mobs/axolotl/axolotl_red.gif',
-    Green: 'assets/mobs/axolotl/axolotl_green.gif',
-    Black: 'assets/mobs/axolotl/axolotl_black.gif',
+    Pink: 'assets/mobs/axolotl/axolotl_pink.webp',
+    Cyan: 'assets/mobs/axolotl/axolotl_cyan.webp',
+    Gold: 'assets/mobs/axolotl/axolotl_gold.webp',
+    Brown: 'assets/mobs/axolotl/axolotl_brown.webp',
+    Blue: 'assets/mobs/axolotl/axolotl_blue.webp',
+    Red: 'assets/mobs/axolotl/axolotl_red.webp',
+    Green: 'assets/mobs/axolotl/axolotl_green.webp',
+    Black: 'assets/mobs/axolotl/axolotl_black.webp',
   },
   items: {
     TNT: 'assets/items/tnt.png',
@@ -47,9 +47,9 @@ export const BASE_ASSETS = {
     MAP: 'assets/items/map.png',
     EGG: 'assets/items/egg.png',
     ICE: 'assets/items/ice.png',
-    AXE: 'assets/items/axe.gif',
-    HOE: 'assets/items/hoe.gif',
-    BOOK: 'assets/items/book.gif',
+    AXE: 'assets/items/axe.webp',
+    HOE: 'assets/items/hoe.webp',
+    BOOK: 'assets/items/book.webp',
     CAKE: 'assets/items/cake.png',
     BOAT: 'assets/items/boat.png',
     DOOR: 'assets/items/door.png',
@@ -61,7 +61,7 @@ export const BASE_ASSETS = {
 };
 
 export const FRIENDLY_MOBS = {
-  Allay: 'assets/mobs/friendly/allay.gif',
+  Allay: 'assets/mobs/friendly/allay.webp',
   Armadillo: 'assets/mobs/friendly/armadillo.png',
   Bunny: 'assets/mobs/friendly/bunny.png',
   Camel: 'assets/mobs/friendly/camel.gif',
@@ -70,39 +70,39 @@ export const FRIENDLY_MOBS = {
   'Copper Golem': 'assets/mobs/friendly/coppergolem.png',
   Cow: 'assets/mobs/friendly/cow.png',
   Fish: 'assets/mobs/friendly/fish.png',
-  Frog: 'assets/mobs/friendly/frog.gif',
-  'Glow Squid': 'assets/mobs/friendly/glowsquid.gif',
+  Frog: 'assets/mobs/friendly/frog.webp',
+  'Glow Squid': 'assets/mobs/friendly/glowsquid.webp',
   Goat: 'assets/mobs/friendly/goat.png',
   Horse: 'assets/mobs/friendly/horse.png',
   'Iron Golem': 'assets/mobs/friendly/irongolem.png',
   Mooshroom: 'assets/mobs/friendly/mooshroom.png',
-  Nautilus: 'assets/mobs/friendly/nautilus.gif',
+  Nautilus: 'assets/mobs/friendly/nautilus.webp',
   Panda: 'assets/mobs/friendly/panda.png',
   Pig: 'assets/mobs/friendly/pig.png',
   'Polar Bear': 'assets/mobs/friendly/polarbear.png',
   Sheep: 'assets/mobs/friendly/sheep.png',
-  Sniffer: 'assets/mobs/friendly/sniffer.gif',
+  Sniffer: 'assets/mobs/friendly/sniffer.webp',
   'Snow Golem': 'assets/mobs/friendly/snowgolem.png',
-  Squid: 'assets/mobs/friendly/squid.gif',
-  Strider: 'assets/mobs/friendly/strider.gif',
+  Squid: 'assets/mobs/friendly/squid.webp',
+  Strider: 'assets/mobs/friendly/strider.webp',
   Turtle: 'assets/mobs/friendly/turtle.png',
   Wolf: 'assets/mobs/friendly/wolf.png',
 };
 
 export const HOSTILE_MOBS = {
-  Blaze: 'assets/mobs/hostile/blaze.gif',
+  Blaze: 'assets/mobs/hostile/blaze.webp',
   Bogged: 'assets/mobs/hostile/bogged.png',
   Breeze: 'assets/mobs/hostile/breeze.webp',
   Creeper: 'assets/mobs/hostile/creeper.png',
   Drowned: 'assets/mobs/hostile/drowned.png',
   Enderman: 'assets/mobs/hostile/enderman.png',
   Evoker: 'assets/mobs/hostile/evoker.png',
-  Ghast: 'assets/mobs/hostile/ghast.gif',
-  Guardian: 'assets/mobs/hostile/guardian.gif',
+  Ghast: 'assets/mobs/hostile/ghast.webp',
+  Guardian: 'assets/mobs/hostile/guardian.webp',
   Hoglin: 'assets/mobs/hostile/hoglin.png',
   'Magma Cube': 'assets/mobs/hostile/magmacube.png',
   Parched: 'assets/mobs/hostile/parched.png',
-  Phantom: 'assets/mobs/hostile/phantom.gif',
+  Phantom: 'assets/mobs/hostile/phantom.webp',
   Piglin: 'assets/mobs/hostile/piglin.png',
   Pillager: 'assets/mobs/hostile/pillager.png',
   Skeleton: 'assets/mobs/hostile/skeleton.png',
@@ -113,27 +113,27 @@ export const HOSTILE_MOBS = {
 };
 
 export const CHEST_BLOCKS = {
-  Chest: 'assets/items/chests/chest.gif',
-  'Trapped Chest': 'assets/items/chests/trapped_chest.gif',
+  Chest: 'assets/items/chests/chest.webp',
+  'Trapped Chest': 'assets/items/chests/trapped_chest.webp',
   Barrel: 'assets/items/chests/barrel.png',
   Bundle: 'assets/items/bundle.png',
   'Shulker Box': 'assets/items/chests/shulker_box.png',
-  'Ender Chest': 'assets/items/chests/ender_chest.gif',
+  'Ender Chest': 'assets/items/chests/ender_chest.webp',
 };
 
 // Special chests that appear at milestone levels (used for cleaning skill)
 export const SPECIAL_CHESTS = ['Ender Chest', 'Shulker Box'];
 
 export const BOSS_MOBS = {
-  'Ender Dragon': 'assets/mobs/boss/enderdragon.gif',
+  'Ender Dragon': 'assets/mobs/boss/enderdragon.webp',
   Herobrine: 'assets/mobs/boss/Herobrine.png',
-  Warden: 'assets/mobs/boss/warden.gif',
+  Warden: 'assets/mobs/boss/warden.webp',
   Wither: 'assets/mobs/boss/wither.png',
 };
 
 export const MINIBOSS_MOBS = {
   Creaking: 'assets/mobs/miniboss/creaking.png',
-  'Elder Guardian': 'assets/mobs/miniboss/elderguardian.gif',
+  'Elder Guardian': 'assets/mobs/miniboss/elderguardian.webp',
   Ravager: 'assets/mobs/miniboss/ravager.png',
   'Wither Skeleton': 'assets/mobs/miniboss/witherskeleton.png',
 };
@@ -234,18 +234,18 @@ export const THEME_CONFIG = {
         Zombie: 'assets/mobs/hostile/zombie.png',
         Creeper: 'assets/mobs/hostile/creeper.png',
         Skeleton: 'assets/mobs/hostile/skeleton.png',
-        'Ender Dragon': 'assets/mobs/boss/enderdragon.gif',
-        Axolotl: 'assets/mobs/axolotl/axolotl_pink.gif',
+        'Ender Dragon': 'assets/mobs/boss/enderdragon.webp',
+        Axolotl: 'assets/mobs/axolotl/axolotl_pink.webp',
         Spider: 'assets/mobs/hostile/spider.png',
-        Phantom: 'assets/mobs/hostile/phantom.gif',
+        Phantom: 'assets/mobs/hostile/phantom.webp',
         Enderman: 'assets/mobs/hostile/enderman.png',
-        Blaze: 'assets/mobs/hostile/blaze.gif',
-        Ghast: 'assets/mobs/hostile/ghast.gif',
+        Blaze: 'assets/mobs/hostile/blaze.webp',
+        Ghast: 'assets/mobs/hostile/ghast.webp',
         Slime: 'assets/mobs/hostile/slime.png',
         Witch: 'assets/mobs/hostile/witch.png',
         Pillager: 'assets/mobs/hostile/pillager.png',
         Wither: 'assets/mobs/boss/wither.png',
-        Warden: 'assets/mobs/boss/warden.gif',
+        Warden: 'assets/mobs/boss/warden.webp',
       },
     },
     skills: {
@@ -512,7 +512,7 @@ export const formatDisplayName = (word) => {
 // Comprehensive writing word index from all mobs (excluding axolotls), blocks, and items
 export const WRITING_WORD_INDEX = [
   // Mobs from friendly
-  { word: 'allay', displayName: 'Allay', length: 5, imagePath: 'assets/mobs/friendly/allay.gif' },
+  { word: 'allay', displayName: 'Allay', length: 5, imagePath: 'assets/mobs/friendly/allay.webp' },
   {
     word: 'armadillo',
     displayName: 'Armadillo',
@@ -536,12 +536,12 @@ export const WRITING_WORD_INDEX = [
   },
   { word: 'cow', displayName: 'Cow', length: 3, imagePath: 'assets/mobs/friendly/cow.png' },
   { word: 'fish', displayName: 'Fish', length: 4, imagePath: 'assets/mobs/friendly/fish.png' },
-  { word: 'frog', displayName: 'Frog', length: 4, imagePath: 'assets/mobs/friendly/frog.gif' },
+  { word: 'frog', displayName: 'Frog', length: 4, imagePath: 'assets/mobs/friendly/frog.webp' },
   {
     word: 'glowsquid',
     displayName: 'Glow Squid',
     length: 10,
-    imagePath: 'assets/mobs/friendly/glowsquid.gif',
+    imagePath: 'assets/mobs/friendly/glowsquid.webp',
   },
   { word: 'goat', displayName: 'Goat', length: 4, imagePath: 'assets/mobs/friendly/goat.png' },
   { word: 'horse', displayName: 'Horse', length: 5, imagePath: 'assets/mobs/friendly/horse.png' },
@@ -561,7 +561,7 @@ export const WRITING_WORD_INDEX = [
     word: 'nautilus',
     displayName: 'Nautilus',
     length: 8,
-    imagePath: 'assets/mobs/friendly/nautilus.gif',
+    imagePath: 'assets/mobs/friendly/nautilus.webp',
   },
   { word: 'panda', displayName: 'Panda', length: 5, imagePath: 'assets/mobs/friendly/panda.png' },
   { word: 'pig', displayName: 'Pig', length: 3, imagePath: 'assets/mobs/friendly/pig.png' },
@@ -576,7 +576,7 @@ export const WRITING_WORD_INDEX = [
     word: 'sniffer',
     displayName: 'Sniffer',
     length: 7,
-    imagePath: 'assets/mobs/friendly/sniffer.gif',
+    imagePath: 'assets/mobs/friendly/sniffer.webp',
   },
   {
     word: 'snowgolem',
@@ -584,12 +584,12 @@ export const WRITING_WORD_INDEX = [
     length: 10,
     imagePath: 'assets/mobs/friendly/snowgolem.png',
   },
-  { word: 'squid', displayName: 'Squid', length: 5, imagePath: 'assets/mobs/friendly/squid.gif' },
+  { word: 'squid', displayName: 'Squid', length: 5, imagePath: 'assets/mobs/friendly/squid.webp' },
   {
     word: 'strider',
     displayName: 'Strider',
     length: 7,
-    imagePath: 'assets/mobs/friendly/strider.gif',
+    imagePath: 'assets/mobs/friendly/strider.webp',
   },
   {
     word: 'turtle',
@@ -600,7 +600,7 @@ export const WRITING_WORD_INDEX = [
   { word: 'wolf', displayName: 'Wolf', length: 4, imagePath: 'assets/mobs/friendly/wolf.png' },
 
   // Mobs from hostile
-  { word: 'blaze', displayName: 'Blaze', length: 5, imagePath: 'assets/mobs/hostile/blaze.gif' },
+  { word: 'blaze', displayName: 'Blaze', length: 5, imagePath: 'assets/mobs/hostile/blaze.webp' },
   { word: 'bogged', displayName: 'Bogged', length: 6, imagePath: 'assets/mobs/hostile/bogged.png' },
   {
     word: 'breeze',
@@ -627,12 +627,12 @@ export const WRITING_WORD_INDEX = [
     imagePath: 'assets/mobs/hostile/enderman.png',
   },
   { word: 'evoker', displayName: 'Evoker', length: 6, imagePath: 'assets/mobs/hostile/evoker.png' },
-  { word: 'ghast', displayName: 'Ghast', length: 5, imagePath: 'assets/mobs/hostile/ghast.gif' },
+  { word: 'ghast', displayName: 'Ghast', length: 5, imagePath: 'assets/mobs/hostile/ghast.webp' },
   {
     word: 'guardian',
     displayName: 'Guardian',
     length: 8,
-    imagePath: 'assets/mobs/hostile/guardian.gif',
+    imagePath: 'assets/mobs/hostile/guardian.webp',
   },
   { word: 'hoglin', displayName: 'Hoglin', length: 6, imagePath: 'assets/mobs/hostile/hoglin.png' },
   {
@@ -651,7 +651,7 @@ export const WRITING_WORD_INDEX = [
     word: 'phantom',
     displayName: 'Phantom',
     length: 7,
-    imagePath: 'assets/mobs/hostile/phantom.gif',
+    imagePath: 'assets/mobs/hostile/phantom.webp',
   },
   { word: 'piglin', displayName: 'Piglin', length: 6, imagePath: 'assets/mobs/hostile/piglin.png' },
   {
@@ -682,7 +682,7 @@ export const WRITING_WORD_INDEX = [
     word: 'elderguardian',
     displayName: 'Elder Guardian',
     length: 14,
-    imagePath: 'assets/mobs/miniboss/elderguardian.gif',
+    imagePath: 'assets/mobs/miniboss/elderguardian.webp',
   },
   {
     word: 'ravager',
@@ -702,7 +702,7 @@ export const WRITING_WORD_INDEX = [
     word: 'enderdragon',
     displayName: 'Ender Dragon',
     length: 12,
-    imagePath: 'assets/mobs/boss/enderdragon.gif',
+    imagePath: 'assets/mobs/boss/enderdragon.webp',
   },
   {
     word: 'herobrine',
@@ -710,29 +710,29 @@ export const WRITING_WORD_INDEX = [
     length: 9,
     imagePath: 'assets/mobs/boss/Herobrine.png',
   },
-  { word: 'warden', displayName: 'Warden', length: 6, imagePath: 'assets/mobs/boss/warden.gif' },
+  { word: 'warden', displayName: 'Warden', length: 6, imagePath: 'assets/mobs/boss/warden.webp' },
   { word: 'wither', displayName: 'Wither', length: 6, imagePath: 'assets/mobs/boss/wither.png' },
 
   // Items (including former blocks)
-  { word: 'axe', displayName: 'Axe', length: 3, imagePath: 'assets/items/axe.gif' },
+  { word: 'axe', displayName: 'Axe', length: 3, imagePath: 'assets/items/axe.webp' },
   { word: 'bed', displayName: 'Bed', length: 3, imagePath: 'assets/items/bed.png' },
   { word: 'boat', displayName: 'Boat', length: 4, imagePath: 'assets/items/boat.png' },
-  { word: 'book', displayName: 'Book', length: 4, imagePath: 'assets/items/book.gif' },
+  { word: 'book', displayName: 'Book', length: 4, imagePath: 'assets/items/book.webp' },
   { word: 'bow', displayName: 'Bow', length: 3, imagePath: 'assets/items/bow.png' },
   { word: 'bundle', displayName: 'Bundle', length: 6, imagePath: 'assets/items/bundle.png' },
   { word: 'cake', displayName: 'Cake', length: 4, imagePath: 'assets/items/cake.png' },
   { word: 'egg', displayName: 'Egg', length: 3, imagePath: 'assets/items/egg.png' },
-  { word: 'hoe', displayName: 'Hoe', length: 3, imagePath: 'assets/items/hoe.gif' },
+  { word: 'hoe', displayName: 'Hoe', length: 3, imagePath: 'assets/items/hoe.webp' },
   { word: 'map', displayName: 'Map', length: 3, imagePath: 'assets/items/map.png' },
   { word: 'milk', displayName: 'Milk', length: 4, imagePath: 'assets/items/milk.png' },
   { word: 'tnt', displayName: 'TNT', length: 3, imagePath: 'assets/items/tnt.png' },
   { word: 'barrel', displayName: 'Barrel', length: 6, imagePath: 'assets/items/chests/barrel.png' },
-  { word: 'chest', displayName: 'Chest', length: 5, imagePath: 'assets/items/chests/chest.gif' },
+  { word: 'chest', displayName: 'Chest', length: 5, imagePath: 'assets/items/chests/chest.webp' },
   {
     word: 'ender_chest',
     displayName: 'Ender Chest',
     length: 11,
-    imagePath: 'assets/items/chests/ender_chest.gif',
+    imagePath: 'assets/items/chests/ender_chest.webp',
   },
   {
     word: 'shulker_box',
@@ -744,7 +744,7 @@ export const WRITING_WORD_INDEX = [
     word: 'trapped_chest',
     displayName: 'Trapped Chest',
     length: 13,
-    imagePath: 'assets/items/chests/trapped_chest.gif',
+    imagePath: 'assets/items/chests/trapped_chest.webp',
   },
   { word: 'dirt', displayName: 'Dirt', length: 4, imagePath: 'assets/items/dirt.png' },
   { word: 'door', displayName: 'Door', length: 4, imagePath: 'assets/items/door.png' },
